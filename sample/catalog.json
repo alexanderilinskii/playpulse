@@ -1,0 +1,1922 @@
+[
+  {
+    "slug": "professor-layton-and-the-new-world-of-steam",
+    "title": "Professor Layton and the New World of Steam",
+    "released": "2026-12-10",
+    "description": "This game depicts the world one year after the events of \"Professor Layton and the Unwound Future\". The story takes place in Steam Bison, America. There, the power of highly advanced steam engines has ushered in a new world, greatly surpassing even London's technological development. Due to a mysterious incident in Steam Bison, a new adventure for Professor Layton and Luke begins.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796192000.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796191993.jpg",
+    "trailer": "https://cdn.jwplayer.com/players/ohVsoF65.html",
+    "developers": [
+      "Level 5"
+    ],
+    "genres": [
+      "Adventure"
+    ],
+    "series": [
+      "Professor Layton"
+    ],
+    "platforms": [
+      {
+        "id": 1400700416,
+        "name": "Nintendo Switch",
+        "slug": "nintendo-switch",
+        "lead": false,
+        "meta": null,
+        "user": 8.1,
+        "checked": true,
+        "votes": 47
+      },
+      {
+        "id": 1400828421,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": true,
+        "meta": 79,
+        "user": 7.5,
+        "votes": 30,
+        "checked": true
+      },
+      {
+        "id": 1400904454,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 2
+      },
+      {
+        "id": 1400904453,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 77,
+        "user": 7.7,
+        "checked": true,
+        "votes": 37
+      }
+    ],
+    "critics": {
+      "count": 7,
+      "pro": {
+        "text": "Игра хорошо подходит для знакомства с серией.",
+        "quote": "an excellent entry point for newcomers.",
+        "platform": "Nintendo Switch 2",
+        "score": 80,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Головоломки попадаются так часто, что мешают исследовать мир.",
+        "quote": "exploration is regularly hampered by the sheer quantity of puzzles",
+        "platform": "Nintendo Switch 2",
+        "score": 70,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 14,
+      "pro": {
+        "text": "Над загадками приятно подолгу ломать голову.",
+        "quote": "ça fait plaisir de passer du temps à se creuser la tête",
+        "platform": "Nintendo Switch 2",
+        "score": 8,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Игра слишком настойчиво направляет игрока.",
+        "quote": "le jeu est dirigiste et je trouve cela dommage aussi",
+        "platform": "Nintendo Switch 2",
+        "score": 8,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497738636,
+    "video": {
+      "state": "silent",
+      "searched": 20,
+      "matched": 7,
+      "id": "K2vtbYRu7VM",
+      "views": 42853,
+      "title": "Professor Layton and The New World of Steam - Full Game Walkthrough Part 01 (4K)",
+      "channel": "Sirloin",
+      "lang": "en",
+      "auto": true
+    }
+  },
+  {
+    "slug": "stage-tour",
+    "title": "Stage Tour",
+    "released": "2026-12-10",
+    "description": "Stage Tour is a new rhythm-action game featuring 90+ officially licensed songs spanning six decades, 180+ authentic Gibson®, Epiphone® and Kramer® guitars, 50+ bandmates, and new ways to play.\r\n\r\nPlay your way with Lead Guitar, Groove Guitar/Bass, Drums, Vocals, PC Keyboard or gamepad, including 4-Lane and 5-Lane Arcade Mode. Choose from Easy, Medium, Hard and Expert difficulties along with Expert Plus on Drums, and take the stage with the official lineup of Stage Tour hardware.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1791008644.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1791008637.jpg",
+    "trailer": null,
+    "developers": [
+      "RedOctane"
+    ],
+    "genres": [
+      "Rhythm"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400894378,
+        "name": "Xbox Series X",
+        "slug": "xbox-series-x",
+        "lead": false,
+        "meta": 77,
+        "user": 4.8,
+        "checked": true,
+        "votes": 70
+      },
+      {
+        "id": 1400894377,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": true,
+        "meta": 74,
+        "user": 4.9,
+        "votes": 51,
+        "checked": true
+      },
+      {
+        "id": 1400894379,
+        "name": "PC",
+        "slug": "pc",
+        "lead": false,
+        "meta": null,
+        "user": 2.9,
+        "checked": true,
+        "votes": 20
+      },
+      {
+        "id": 1400942581,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": false,
+        "meta": null,
+        "user": 5.9,
+        "checked": true,
+        "votes": 11
+      }
+    ],
+    "critics": {
+      "count": 9,
+      "pro": {
+        "text": "На обычном геймпаде можно выбрать одну из двух схем управления.",
+        "quote": "standard game controllers, with a choice between two different control schemes",
+        "platform": "PlayStation 5",
+        "score": 80,
+        "method": "reference"
+      },
+      "con": {
+        "text": "На консолях поддержка старых инструментов сильно ограничена.",
+        "quote": "compatibility with legacy instruments is quite limited on consoles",
+        "platform": "PlayStation 5",
+        "score": 80,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 28,
+      "pro": {
+        "text": "Все песни доступны сразу.",
+        "quote": "having all songs unlocked is pretty sweet.",
+        "platform": "PlayStation 5",
+        "score": 8,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Кнопки нельзя переназначить.",
+        "quote": "it was missing core features like button remapping.",
+        "platform": "PlayStation 5",
+        "score": 3,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497753044,
+    "video": {
+      "state": "no-captions",
+      "searched": 20,
+      "matched": 1,
+      "id": "vkWfG5UlNqU",
+      "views": 44080,
+      "title": "Stage Tour First Impressions  My First Time Playing",
+      "channel": "LiveEnvy"
+    }
+  },
+  {
+    "slug": "attack-on-titan-3",
+    "title": "Attack on Titan 3",
+    "released": "2026-12-10",
+    "description": "Experience the story from beginning to end in the definitive culmination of the Attack on Titan game series.\r\n\r\nEngage in pulse-pounding battles against the Nine Titans - making their first appearance in the game series - and immerse yourself in brand-new story arcs. Iconic moments from previous titles have been completely reimagined to deliver a fresh experience, with the narrative carried all the way through to its dramatic climax.\r\n\r\nThe series’ signature omni-directional mobility action has evolved to the next level, offering the most exhilarating and stylish high-speed combat in the history of the Attack on Titan game series.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1791008275.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1791008267.jpg",
+    "trailer": null,
+    "developers": [
+      "Omega Force"
+    ],
+    "genres": [
+      "Action Adventure"
+    ],
+    "series": [
+      "Attack on Titan"
+    ],
+    "platforms": [
+      {
+        "id": 1400918788,
+        "name": "PC",
+        "slug": "pc",
+        "lead": false,
+        "meta": 82,
+        "user": 7.9,
+        "checked": true,
+        "votes": 8
+      },
+      {
+        "id": 1400918789,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": true,
+        "meta": 73,
+        "user": 6.2,
+        "votes": 63,
+        "checked": true
+      },
+      {
+        "id": 1400918790,
+        "name": "Xbox Series X",
+        "slug": "xbox-series-x",
+        "lead": false,
+        "meta": 78,
+        "user": null,
+        "checked": true,
+        "votes": 3
+      },
+      {
+        "id": 1400918791,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": false,
+        "meta": 67,
+        "user": 8.8,
+        "checked": true,
+        "votes": 4
+      }
+    ],
+    "critics": {
+      "count": 17,
+      "pro": {
+        "text": "Манёвры в трёхмерном пространстве делают бои особенно зрелищными.",
+        "quote": "a 3D maneuvering system that makes the battles spectacular and satisfying.",
+        "platform": "PlayStation 5",
+        "score": 70,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Долгие загрузки и затяжные ролики прерывают действие.",
+        "quote": "lengthy loading screens, and long cutscenes breaking up the action",
+        "platform": "PlayStation 5",
+        "score": 70,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 12,
+      "pro": {
+        "text": "Озвучены даже побочные задания.",
+        "quote": "everything is fully voice acted, including side missions",
+        "platform": "PlayStation 5",
+        "score": 10,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Приходится заново отбивать одни и те же волны титанов.",
+        "quote": "you have to fight those boring titan waves all over again.",
+        "platform": "PlayStation 5",
+        "score": 3,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497760779,
+    "video": {
+      "state": "ready",
+      "searched": 20,
+      "matched": 15,
+      "id": "GQydfQxPN7A",
+      "views": 575517,
+      "title": "Playing the New Attack on Titan 3 so you don't have to",
+      "channel": "AfroSenju XL",
+      "lang": "en",
+      "auto": true,
+      "method": "reference",
+      "text": "Автору так понравилось взмывать вверх с раскачки, что он сразу захотел повторить манёвр. Позже бой с титаном показался ему неуклюжим.",
+      "sec": 423,
+      "extra": 2495
+    }
+  },
+  {
+    "slug": "winter-whiskers",
+    "title": "Winter Whiskers",
+    "released": "2026-12-09",
+    "description": "Winter Whiskers is a cozy cleaning sim focused on clearing snow, fixing steam networks, and reconnecting a seaside town after an unexpected blizzard. \r\n\r\nAs you clear roads and fulfill simple requests from your neighbors, you’ll bring warmth back to this little community - just in time for the annual Winter Festival!",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1797320468.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-1238780-52.jpg",
+    "trailer": null,
+    "developers": [
+      "Mango Leaf Games"
+    ],
+    "genres": [
+      "Simulation"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400914395,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 78,
+        "user": null,
+        "votes": 0,
+        "checked": true
+      }
+    ],
+    "critics": {
+      "count": 4,
+      "pro": {
+        "text": "Расчищать деревню от снега приятно.",
+        "quote": "Clearing the village of snow is satisfying",
+        "platform": "PC",
+        "score": 70,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Задания временами повторяются.",
+        "quote": "although the quests can get repetitive.",
+        "platform": "PC",
+        "score": 70,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 0,
+      "pro": null,
+      "con": null
+    },
+    "updated": 1797497760781,
+    "video": {
+      "state": "no-match",
+      "searched": 20
+    }
+  },
+  {
+    "slug": "drunken-goddess-reflux",
+    "title": "Drunken Goddess Reflux",
+    "released": "2026-12-08",
+    "description": "Face off in a Russian roulette drinking survival with a demon who'd kill for you - or kill you - where it's puke or be puked on for your soul. \r\n\r\nThe more you drink, the more the rules break down, until it all spills into one hell of a night you'll never forget.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1797320553.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-1231038-52.jpg",
+    "trailer": null,
+    "developers": [
+      "Alliance Arts"
+    ],
+    "genres": [
+      "Turn-Based Strategy"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400908652,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 82,
+        "user": 8.6,
+        "votes": 51,
+        "checked": true
+      }
+    ],
+    "critics": {
+      "count": 7,
+      "pro": {
+        "text": "В поединках за выпивкой больше тактики, чем кажется на первый взгляд.",
+        "quote": "Its deceptively strategic drinking battles",
+        "platform": "PC",
+        "score": 80,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Выигрышная тактика почти не меняется.",
+        "quote": "the strategy for securing a victory remains essentially the same",
+        "platform": "PC",
+        "score": 70,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 8,
+      "pro": {
+        "text": "Интересно экспериментировать с разными картами.",
+        "quote": "It's really fun to experiment with the different cards in the game.",
+        "platform": "PC",
+        "score": 10,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Раздражает, что большую часть анимаций нельзя пропустить.",
+        "quote": "It is especially annoying that you can't skip most of the animations.",
+        "platform": "PC",
+        "score": 6,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497760783,
+    "video": {
+      "state": "ready",
+      "searched": 20,
+      "matched": 6,
+      "id": "TD7BVwOXrAU",
+      "views": 150552,
+      "title": "The Most Desperate Demon Girl in Gaming - Drunken Goddess Reflux",
+      "channel": "mortisu",
+      "lang": "en",
+      "auto": true,
+      "method": "reference",
+      "text": "В финальном выборе между двумя бокалами автор видит отсылку к разговору о втором рождении. Героиня наконец позволяет игроку самому решить, как жить.",
+      "sec": 1168,
+      "extra": 1194
+    }
+  },
+  {
+    "slug": "raider-kid-and-the-ruby-chest",
+    "title": "Raider Kid and the Ruby Chest",
+    "released": "2026-12-08",
+    "description": "Sneak away from your boring family vacation and delve into ancient ruins! Borrow equipment from dead explorers and uncover the secrets of a lost civilization as you leave your parents worried sick. Warning: The Ruby Chest may contain traces of an ancient curse (and gluten).",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-1320020-52.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-1320020-52.jpg",
+    "trailer": null,
+    "developers": [
+      "Cacareco Games"
+    ],
+    "genres": [
+      "Metroidvania"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400588682,
+        "name": "PC",
+        "slug": "pc",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 3
+      },
+      {
+        "id": 1400977515,
+        "name": "Xbox Series X",
+        "slug": "xbox-series-x",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400977865,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400977864,
+        "name": "Nintendo Switch",
+        "slug": "nintendo-switch",
+        "lead": true,
+        "meta": 84,
+        "user": null,
+        "votes": 1,
+        "checked": true
+      },
+      {
+        "id": 1400982145,
+        "name": "PlayStation 4",
+        "slug": "playstation-4",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      }
+    ],
+    "critics": {
+      "count": 5,
+      "pro": {
+        "text": "Найденные инструменты открывают новые пути.",
+        "quote": "With the help of many tools he finds, new paths open up",
+        "platform": "Nintendo Switch",
+        "score": 70,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Финальные боссы могут оказаться слишком сложными.",
+        "quote": "The final bosses might be a bit too difficult",
+        "platform": "Nintendo Switch",
+        "score": 95,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 1,
+      "pro": {
+        "text": "Хвалят визуальный стиль.",
+        "quote": "It's a little Metroidvania, that's not super daring, but it's",
+        "platform": "PC",
+        "score": 8,
+        "method": "local"
+      },
+      "con": null
+    },
+    "updated": 1797497765502,
+    "video": {
+      "state": "ready",
+      "searched": 20,
+      "matched": 5,
+      "id": "QieAvUPIvJo",
+      "views": 3104,
+      "title": "RAIDER KID AND THE RUBY CHEST [100% Full Playthrough]",
+      "channel": "Phillip James (Hurricane Of 87)",
+      "lang": "en",
+      "auto": true,
+      "method": "reference",
+      "text": "В бою с парящим противником автор разочаровался в метательных копьях. Враг уклонялся от бросков, а сам игрок получал много урона.",
+      "sec": 6778,
+      "extra": 6829
+    }
+  },
+  {
+    "slug": "guns-of-eschaton",
+    "title": "Guns of Eschaton",
+    "released": "2026-12-08",
+    "description": "The Old South is burning, but its legends are not quite (un)dead.\r\n\r\nGuns of Eschaton is a first-person soulslike shooter set in an apocalyptic Western by legendary art director Viktor Antonov (Half-Life 2, Dishonored, Prey, Fallout 4, Wolfenstein: The New Order). It is a land of dust, blood, false saints, broken history, and occult horror - a wasteland where the road to salvation is narrow and paved with spent shells and bodies that remember your name.\r\n\r\nYou are almost ordinary: fragile, outmatched, and surrounded by a dying world full of monsters. However, you have everything you need to survive the horrors of the burning world: a Colt, the instincts of a killer, and the will to make it home, no matter how long the road becomes.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796403488.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796403481.jpg",
+    "trailer": null,
+    "developers": [
+      "Eschatology Entertainment"
+    ],
+    "genres": [
+      "FPS"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400924273,
+        "name": "Xbox Series X",
+        "slug": "xbox-series-x",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400924272,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": false,
+        "meta": 72,
+        "user": null,
+        "checked": true,
+        "votes": 2
+      },
+      {
+        "id": 1400924271,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 76,
+        "user": 8.1,
+        "votes": 22,
+        "checked": true
+      }
+    ],
+    "critics": {
+      "count": 15,
+      "pro": {
+        "text": "Игра выделяется системой Sequence Points и разнообразием вариантов развития героя.",
+        "quote": "Its Sequence Points System, impressive build variety, and breathtaking art direction",
+        "platform": "PC",
+        "score": 70,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Ориентироваться на местности бывает очень трудно.",
+        "quote": "finding your way around can be unbelievably punishing.",
+        "platform": "PC",
+        "score": 80,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 6,
+      "pro": {
+        "text": "Подсказки ведут к сложным, порой загадочным заданиям.",
+        "quote": "a hint there, you find yourself navigating complex, somewhat cryptic quests.",
+        "platform": "PC",
+        "score": 10,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Перезарядка медленная, а целиться неудобно.",
+        "quote": "The reloading feels slow, the aiming is a bit clunky",
+        "platform": "PC",
+        "score": 6,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497767004,
+    "video": {
+      "state": "ready",
+      "searched": 20,
+      "matched": 6,
+      "id": "-6OrI3MJUqA",
+      "views": 41534,
+      "title": "Guns of Eschaton With  ⁨@distortion2⁩   | Sponsored by Guns of Eschaton and 4Divinity | Part 1",
+      "channel": "CohhCarnage",
+      "lang": "en",
+      "auto": true,
+      "method": "reference",
+      "text": "Автору понравилось, что можно заранее задать порядок зарядки разных патронов, например бронебойных и тех, что повышают шанс критического попадания.",
+      "sec": 1247,
+      "extra": 1273
+    }
+  },
+  {
+    "slug": "mouse-work",
+    "title": "Mouse Work",
+    "released": "2026-12-07",
+    "description": "Quit mousin' around and get yourselves down to the job centre! Team up with friends or go it alone, facing a range of mini game challenges using the Switch 2 mouse controls. Each job features a unique and inventive mechanic making full use of the Joy-Con 2’s brand new cursor functionality.\r\n\r\nIn Mouse Work players take on the role of adorable mice that are just trying to earn some Cheddar. Fortunately for them, the local job centre has a wealth of offerings available, each testing our mice with new and innovative cursor-based gameplay. \r\n\r\nWhilst the whole game can be played solo, all the jobs are dialled up a notch when playing in local 2-4 player couch co-op mode. Multiplayer brings the party with a range of new challenges added to every job.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796885330.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-1110481-59.jpg",
+    "trailer": null,
+    "developers": [
+      "Nitrome"
+    ],
+    "genres": [
+      "Party"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400829137,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": true,
+        "meta": 80,
+        "user": 8,
+        "votes": 4,
+        "checked": true
+      }
+    ],
+    "critics": {
+      "count": 6,
+      "pro": {
+        "text": "Мини-игры удачно используют режим мыши на Switch 2.",
+        "quote": "make great use of the Nintendo Switch 2’s mouse controls",
+        "platform": "Nintendo Switch 2",
+        "score": 80,
+        "method": "reference"
+      },
+      "con": {
+        "text": "При долгой игре держать Joy-Con 2 становится неудобно.",
+        "quote": "how uncomfortable the Joy-Con 2 feels in my hands during longer sessions.",
+        "platform": "Nintendo Switch 2",
+        "score": 80,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 3,
+      "pro": {
+        "text": "Особенно понравилась столярная мини-игра, где нужно работать сообща.",
+        "quote": "My favorite is the carpenter game where you have to work together",
+        "platform": "Nintendo Switch 2",
+        "score": 9,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Иногда инструкция даже не объясняет цель задания.",
+        "quote": "Sometimes instructions won't even tell you what your actual goal is.",
+        "platform": "Nintendo Switch 2",
+        "score": 7,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497767006,
+    "video": {
+      "state": "no-match",
+      "searched": 20
+    }
+  },
+  {
+    "slug": "petit-planet",
+    "title": "Petit Planet",
+    "released": "2026-12-04",
+    "description": "In Petit Planet, a little planet all of your own is yours to shape.\r\n\r\nBuild a home, decorate your favorite nooks and crannies, and gently shape the land, coast, and sky into a place that feels truly yours. Spend your days farming, fishing, beachcombing, cooking, or simply wandering at your own pace with your fuzzy Neighbors by your side.\r\n\r\nWhen curiosity calls, set sail across the Starsea to discover uncharted places, new creatures, materials, recipes, and surprises waiting among the stars. You can also visit the Galactic Bazaar, a lively hub where galactic travelers come together to trade, have fun, create, and meet new friends.\r\n\r\nBeneath a vast, starry sky, even the smallest idea can be part of the life you build.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796349938.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796349930.jpg",
+    "trailer": null,
+    "developers": [
+      "miHoYo"
+    ],
+    "genres": [
+      "Virtual Life"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400864463,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 80,
+        "user": 6.2,
+        "votes": 43,
+        "checked": true
+      },
+      {
+        "id": 1400864465,
+        "name": "iOS (iPhone/iPad)",
+        "slug": "ios-iphoneipad",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400925260,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      }
+    ],
+    "critics": {
+      "count": 13,
+      "pro": {
+        "text": "Повседневные занятия раскрывают истории и воспоминания жителей планеты.",
+        "quote": "linking everyday activities to the stories and memories of its inhabitants",
+        "platform": "PC",
+        "score": 91,
+        "method": "reference"
+      },
+      "con": {
+        "text": "На момент выхода игра не поддерживала геймпады.",
+        "quote": "the lack of controller support at launch.",
+        "platform": "PC",
+        "score": 70,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 12,
+      "pro": {
+        "text": "У каждого соседа свой характер, поэтому жители кажутся живыми.",
+        "quote": "The NPCs/neighbors feel alive and have their own personalities",
+        "platform": "PC",
+        "score": 10,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Даже затейливую чайную церемонию нельзя пропустить.",
+        "quote": "an elaborate tea display that I have no way to skip.",
+        "platform": "PC",
+        "score": 1,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497769059,
+    "video": {
+      "state": "ready",
+      "searched": 20,
+      "matched": 5,
+      "id": "0beiP9ebYLU",
+      "views": 151505,
+      "title": "I Tried Playing EVERY Gacha Game... (Petit Planet)",
+      "channel": "Thejonathon",
+      "lang": "en",
+      "auto": true,
+      "method": "reference",
+      "text": "Автору понравилось, что обучение обходится без долгих объяснений и быстро даёт заняться сбором предметов. Сюжетной завязке, по его мнению, не хватает эмоций.",
+      "sec": 2791,
+      "extra": 2816
+    }
+  },
+  {
+    "slug": "edge-of-memories",
+    "title": "Edge of Memories",
+    "released": "2026-12-03",
+    "description": "The Corrosion, a plague of unparalleled proportions, has already ravaged the Astryan continent. On the other side of the world, the continent of Avaris and its nomadic peoples - so far spared from the horrors spawned by this abomination - now stand on the brink of extinction. Eline, an itinerant Soul Whisperer, relentlessly battles the force that turns the once-thriving fauna, flora and humans of this lush land into grotesque abominations. Following a mysterious encounter, a dark power awakens within her, one that may hold the key to ending this apocalypse: the ability to control the Corrosion within her own body.\r\n\r\nBut saving a world already doomed is no easy task. With the help of Ysoris, her unlikely mentor, and Kanta, shaman prince of a lost tribe, Eline must overcome the formidable adversaries standing in her way.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796373542.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-1097528-52.jpg",
+    "trailer": null,
+    "developers": [
+      "Midgar Studio"
+    ],
+    "genres": [
+      "Action RPG"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400819753,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": false,
+        "meta": 59,
+        "user": null,
+        "checked": true,
+        "votes": 1
+      },
+      {
+        "id": 1400819754,
+        "name": "Xbox Series X",
+        "slug": "xbox-series-x",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400819755,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 45,
+        "user": 4.9,
+        "votes": 18,
+        "checked": true
+      }
+    ],
+    "critics": {
+      "count": 7,
+      "pro": {
+        "text": "Запоминаются красивые пейзажи, выразительная озвучка и музыка.",
+        "quote": "a solid voice cast, a strong soundtrack, and gorgeous environments",
+        "platform": "PC",
+        "score": 40,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Противники слишком живучи, а боевые механики неудобны.",
+        "quote": "spongy enemies, awkward gameplay mechanics and a variety of bugs",
+        "platform": "PC",
+        "score": 55,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 2,
+      "pro": {
+        "text": "Замысел игры и сами сражения оставили хорошее впечатление.",
+        "quote": "Good idea, good combat but the bugs are overwhelming.",
+        "platform": "PC",
+        "score": 2,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Если не пнуть камень, можно застрять без возможности пройти дальше.",
+        "quote": "if you don't kick the stone you are blocked there.",
+        "platform": "PC",
+        "score": 2,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497770948,
+    "video": {
+      "state": "ready",
+      "searched": 20,
+      "matched": 4,
+      "id": "f4Eso0jn-hg",
+      "views": 3330,
+      "title": "EDGE OF MEMORIES #1 A STRANGER TO ONESELF ★ Gameplay English ★ English ★ Tips & Tricks ★ XBOX PC PS",
+      "channel": "MontyX",
+      "lang": "en",
+      "auto": true,
+      "method": "reference",
+      "text": "Автору удобно переключаться между врагами движением камеры. В бою с группой это же мешает, когда хочется лишь поправить ракурс, а игра меняет цель.",
+      "sec": 905,
+      "extra": 930
+    }
+  },
+  {
+    "slug": "cronos-the-new-dawn-lazarus",
+    "title": "Cronos: The New Dawn - Lazarus",
+    "released": "2026-12-03",
+    "description": "Cronos: Lazarus is a brutal new chapter to the Cronos: The New Dawn story. Step into the boots of the Warden and experience a faster, more aggressive style of combat as you fight to complete a mission the Collective must never uncover.\r\n\r\nReturn to the wastelands of New Dawn as the once-loyal Pathfinder in the process of transforming into the Warden you know and love from the base game. Isolated in the Terminal and severed from the Collective, he devotes every waking moment to awakening a lost Essence he refuses to let fade.\r\n\r\nYour sanctuary, however, has been compromised. A new kind of hunter has been deployed with one directive: to find and eliminate you.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796373821.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-1245460-52.jpg",
+    "trailer": "https://cdn.jwplayer.com/players/Pg3qUCay.html",
+    "developers": [
+      "Bloober Team"
+    ],
+    "genres": [
+      "Survival"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400919149,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400919150,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": false,
+        "meta": 78,
+        "user": 7.5,
+        "checked": true,
+        "votes": 4
+      },
+      {
+        "id": 1400919151,
+        "name": "Xbox Series X",
+        "slug": "xbox-series-x",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 2
+      },
+      {
+        "id": 1400919152,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 77,
+        "user": 7.8,
+        "votes": 30,
+        "checked": true
+      }
+    ],
+    "critics": {
+      "count": 8,
+      "pro": {
+        "text": "Приманка открывает новые тактические возможности.",
+        "quote": "The option to drop a decoy adds a welcome layer of strategy",
+        "platform": "PC",
+        "score": 70,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Дополнение быстро заканчивается, а враги знакомы по основной игре.",
+        "quote": "Despite its short runtime and recycled enemies",
+        "platform": "PC",
+        "score": 80,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 6,
+      "pro": {
+        "text": "Игра отлично передаёт чувство тревоги.",
+        "quote": "the sense of unease is very well executed.",
+        "platform": "PC",
+        "score": 8,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Даже RTX 5080 с трудом справляется с обилием частиц.",
+        "quote": "many particle effects and even my RTX 5080 starts begging for mercy.",
+        "platform": "PC",
+        "score": 9,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497773390,
+    "video": {
+      "state": "no-match",
+      "searched": 20
+    }
+  },
+  {
+    "slug": "waltz-and-jam",
+    "title": "Waltz and Jam",
+    "released": "2026-12-03",
+    "description": "Waltz and Jam is an action-adventure platformer following the adventures of Waltz, a pure soul, and Jam, his lovable dog companion. It is set in an afterlife born from a unique reimagination of the Seven Deadly Sins.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796243210.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796243200.jpg",
+    "trailer": null,
+    "developers": [
+      "Flyway Games, Inc."
+    ],
+    "genres": [
+      "3D Platformer"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400754601,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 85,
+        "user": 9.2,
+        "votes": 20,
+        "checked": true
+      },
+      {
+        "id": 1400958818,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": false,
+        "meta": 81,
+        "user": null,
+        "checked": true,
+        "votes": 2
+      },
+      {
+        "id": 1400958819,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": false,
+        "meta": 78,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      }
+    ],
+    "critics": {
+      "count": 9,
+      "pro": {
+        "text": "Подсказка при прыжке точно показывает, куда приземлится герой.",
+        "quote": "a jump-assist tool that shows you exactly where Waltz will land",
+        "platform": "PC",
+        "score": 83,
+        "method": "reference"
+      },
+      "con": {
+        "text": "В первые часы приключения от Джема мало пользы.",
+        "quote": "early hours ease you in gently and keep Jam's utility somewhat modest",
+        "platform": "PC",
+        "score": 84,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 5,
+      "pro": {
+        "text": "Искать спрятанные истории — ещё один повод исследовать мир.",
+        "quote": "the hidden stories make it even more rewarding to explore.",
+        "platform": "PC",
+        "score": 10,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Отношения героев не успевают раскрыться.",
+        "quote": "there was not enough time to fully flesh out the relationship",
+        "platform": "PC",
+        "score": 9,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497774734,
+    "video": {
+      "state": "no-captions",
+      "searched": 20,
+      "matched": 5,
+      "id": "Sybij6PFqu0",
+      "views": 32246,
+      "title": "Waltz and Jam - Gameplay Walkthrough FULL GAME [4K 60FPS]",
+      "channel": "Ben-Gun"
+    }
+  },
+  {
+    "slug": "aeterna-lucis",
+    "title": "Aeterna Lucis",
+    "released": "2026-12-03",
+    "description": "Aeterna Lucis is a Metroidvania focused on fast-paced combat, exploration, and an engaging story. The sequel to Aeterna Noctis follows the steps of its predecessor including a brand new protagonist and a large interconnected world! \r\n\r\nAfter the events of the first game, the Queen of Light must stop the destruction of the very existence by challenging the Supreme God Chaos while seeking the location of their old nemesis.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1793814217.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1793814210.jpg",
+    "trailer": null,
+    "developers": [
+      "Aeternum Game Studios"
+    ],
+    "genres": [
+      "Metroidvania"
+    ],
+    "series": [
+      "Aeterna"
+    ],
+    "platforms": [
+      {
+        "id": 1400694856,
+        "name": "PC",
+        "slug": "pc",
+        "lead": false,
+        "meta": 79,
+        "user": null,
+        "checked": true,
+        "votes": 1
+      },
+      {
+        "id": 1400822385,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": true,
+        "meta": 80,
+        "user": 7.2,
+        "votes": 14,
+        "checked": true
+      },
+      {
+        "id": 1400822386,
+        "name": "Xbox Series X",
+        "slug": "xbox-series-x",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 1
+      },
+      {
+        "id": 1400822387,
+        "name": "Nintendo Switch",
+        "slug": "nintendo-switch",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400822388,
+        "name": "PlayStation 4",
+        "slug": "playstation-4",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400822389,
+        "name": "Xbox One",
+        "slug": "xbox-one",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400978051,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      }
+    ],
+    "critics": {
+      "count": 11,
+      "pro": {
+        "text": "Опасные границы превращают передвижение в увлекательное испытание на точность.",
+        "quote": "the edges are lethal, turning navigation into a fun, \"precision-driving\" style challenge",
+        "platform": "PlayStation 5",
+        "score": 75,
+        "method": "reference"
+      },
+      "con": {
+        "text": "На самых сложных участках с прыжками управлению не хватает точности.",
+        "quote": "The controls could be sharper in the toughest platforming sections",
+        "platform": "PlayStation 5",
+        "score": 83,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 4,
+      "pro": {
+        "text": "Тайные тропы и необязательные испытания побуждают заглянуть в каждый уголок мира.",
+        "quote": "hidden paths and optional challenges encourage players to investigate every region",
+        "platform": "PlayStation 5",
+        "score": 9,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Даже на максимальной сложности боссов слишком легко победить.",
+        "quote": "os boss são muito fáceis mesmo na dificuldade mais alta.",
+        "platform": "PlayStation 5",
+        "score": 7,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497779988,
+    "video": {
+      "state": "limited",
+      "searched": 20,
+      "matched": 5,
+      "id": "BldU5ZOwhjY",
+      "views": 197,
+      "title": "AETERNA LUCIS Full Gameplay Walkthrough Part 1",
+      "channel": "ConiferousRobot"
+    }
+  },
+  {
+    "slug": "thief-the-dark-project-remastered",
+    "title": "Thief: The Dark Project Remastered",
+    "released": "2026-12-03",
+    "description": "Play as Garrett, an orphan rescued from the streets by the Keepers—a secretive, ancient order dedicated to maintaining balance in the world - and trained to become a Master Thief. Using minimal weapons and maximum stealth, you must keep to the shadows and move quietly to complete missions and collect treasure without too many casualties. \r\n\r\nIn Thief: The Dark Project Remastered, Nightdive Studios brings back the pioneering 3D stealth game from Looking Glass Studios. Described by its developers as a “first-person sneaker,” the 1998 title challenged norms with its non-confrontational gameplay at a time when most first-person games prioritized combat. \r\n\r\nRemastered with Nightdive’s KEX Engine, the release includes Thief: The Dark Project and the additional missions, content and updates from the 1999 Thief Gold re-release. Explore unscripted, maze-like levels with advanced NPCs, who can hear, speak, and sound alarms if you make a wrong move. Each mission includes 3 difficulty settings with different objectives for maximum replayability.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796189573.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796189563.jpg",
+    "trailer": null,
+    "developers": [
+      "Nightdive Studios"
+    ],
+    "genres": [
+      "Action Adventure"
+    ],
+    "series": [
+      "Thief"
+    ],
+    "platforms": [
+      {
+        "id": 1400919292,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": false,
+        "meta": 79,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400919294,
+        "name": "Xbox Series X",
+        "slug": "xbox-series-x",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 1
+      },
+      {
+        "id": 1400919293,
+        "name": "PlayStation 4",
+        "slug": "playstation-4",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400919291,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 85,
+        "user": 8.2,
+        "votes": 30,
+        "checked": true
+      },
+      {
+        "id": 1400919297,
+        "name": "Nintendo Switch",
+        "slug": "nintendo-switch",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400919296,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": false,
+        "meta": 76,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      }
+    ],
+    "critics": {
+      "count": 11,
+      "pro": {
+        "text": "Графику обновили, а знакомые локации продуманно доработали.",
+        "quote": "revamped graphics and the thoughtful enhancements to familiar locations.",
+        "platform": "PC",
+        "score": 90,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Ремастеру не хватает смелых идей и тщательной доработки.",
+        "quote": "lacking the courage to try something new and the polish required.",
+        "platform": "PC",
+        "score": 75,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 6,
+      "pro": {
+        "text": "Пробираться по уровням-лабиринтам незамеченным по-прежнему увлекательно.",
+        "quote": "on retrouve intact le plaisir de ses niveaux labyrinthiques et de l'infiltration",
+        "platform": "PC",
+        "score": 8,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Игроку так и не удалось выбраться из бассейна.",
+        "quote": "I cant get up from a swimming pool, completely impossible",
+        "platform": "PC",
+        "score": 1,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497784694,
+    "video": {
+      "state": "limited",
+      "searched": 20,
+      "matched": 7,
+      "id": "3inZvmY7h2o",
+      "views": 12102,
+      "title": "Atari Podcast Episode 89 - Let's Play Thief: The Dark Project Remastered w/ Nightdive",
+      "channel": "Atari"
+    }
+  },
+  {
+    "slug": "rayman-legends-retold",
+    "title": "Rayman Legends Retold",
+    "released": "2026-12-03",
+    "description": "Embark on a bold reimagining of the beloved platformer, with new visuals and a retold story. Play solo or up to 4‑player couch co‑op, explore a mysterious new realm, jam through new musical stages, and more!",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796188829.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796188821.jpg",
+    "trailer": null,
+    "developers": [
+      "Ubisoft Montpellier",
+      "Ubisoft Milan"
+    ],
+    "genres": [
+      "2D Platformer"
+    ],
+    "series": [
+      "Rayman"
+    ],
+    "platforms": [
+      {
+        "id": 1400917671,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": true,
+        "meta": 83,
+        "user": 8.6,
+        "votes": 468,
+        "checked": true
+      },
+      {
+        "id": 1400917682,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": false,
+        "meta": 85,
+        "user": 8.1,
+        "checked": true,
+        "votes": 39
+      },
+      {
+        "id": 1400917684,
+        "name": "PC",
+        "slug": "pc",
+        "lead": false,
+        "meta": 84,
+        "user": 8.7,
+        "checked": true,
+        "votes": 29
+      },
+      {
+        "id": 1400917683,
+        "name": "Xbox Series X",
+        "slug": "xbox-series-x",
+        "lead": false,
+        "meta": 84,
+        "user": 7.7,
+        "checked": true,
+        "votes": 12
+      }
+    ],
+    "critics": {
+      "count": 20,
+      "pro": {
+        "text": "Благодаря общей карте мир игры ощущается единым целым.",
+        "quote": "Its world feels more cohesive thanks to the global map",
+        "platform": "PlayStation 5",
+        "score": 90,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Следить за происходящим стало труднее, особенно в совместной игре.",
+        "quote": "making the game harder to read, especially in co-op.",
+        "platform": "PlayStation 5",
+        "score": 60,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 29,
+      "pro": {
+        "text": "Среди достоинств ремейка выделяются музыкальные уровни, сюжет и анимация.",
+        "quote": "it’s so good, the music levels, the story, the animation",
+        "platform": "PlayStation 5",
+        "score": 10,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Управление и темп игры в оригинале всё ещё чуть лучше.",
+        "quote": "the original (which still has slightly better controls and flow)",
+        "platform": "PlayStation 5",
+        "score": 0,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497788851,
+    "video": {
+      "state": "no-captions",
+      "searched": 20,
+      "matched": 11,
+      "id": "THWHzxSWBmI",
+      "views": 348111,
+      "title": "Rayman Legends Retold - Gameplay Walkthrough Part 1 [4K60FPS]",
+      "channel": "Ben-Gun"
+    }
+  },
+  {
+    "slug": "warhammer-40000-dawn-of-war-iv",
+    "title": "Warhammer 40,000: Dawn of War IV",
+    "released": "2026-12-03",
+    "description": "Return to the RTS series’ roots with deeply satisfying strategy gameplay. Take command of four unique Warhammer 40,000 factions, including the Adeptus Mechanicus in their series debut! Fight through 70+ epic campaign missions, as well as the replayable Last Stand, Skirmish and multiplayer modes. \r\n\r\nCOMMAND FOUR UNIQUE PLAYABLE FACTIONS \r\nTake charge of four unique Warhammer 40,000 factions: the Space Marines, Orks, Necrons, and the Adeptus Mechanicus in their Dawn of War debut. Each faction grants you total control of a unique collection of Commanders, units, buildings and gameplay mechanics that dramatically alter the feel and flow of Warhammer 40,000’s endless, brutal warfare. \r\n\r\nFIGHT THROUGH 70+ EPIC CAMPAIGN MISSIONS \r\nCo-written by the legendary Black Library author John French, Dawn of War IV’s epic story represents the biggest Dawn of War saga to date. In solo or co-op play, command each faction through its own dedicated campaign, supported by spectacular CGI intros and fully animated cutscenes. \r\n\r\nCLASSIC DAWN OF WAR GAMEPLAY RETURNS \r\nThe series returns to its roots with classic Dawn of War gameplay and a combat system designed to bring Warhammer 40,000’s bloodthirsty combat to life like never before. Grow your force, build your base of operations specialise your squads, and savour an expanded Sync Kill system that delivers an unprecedented degree of melee combat detail. \r\n\r\nENDLESS WAYS TO WAGE WAR \r\nEnjoy an endlessly replayable collection of game modes, including the return of fan-favourite Last Stand! Fight highly-configurable AI battles in Skirmish, or take on the world in 1v1, 2v2 and 3v3 multiplayer. Wherever you’re waging war, use the Painter tool to stamp your own unique personality on your fighting forces, as well as the option to use existing factions from the Warhammer 40,000 universe.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1791008154.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1791008146.jpg",
+    "trailer": "https://cdn.jwplayer.com/players/GST1twKG.html",
+    "developers": [
+      "KING Art"
+    ],
+    "genres": [
+      "Real-Time Strategy"
+    ],
+    "series": [
+      "Warhammer 40,000"
+    ],
+    "platforms": [
+      {
+        "id": 1400856978,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 84,
+        "user": 7.7,
+        "votes": 107,
+        "checked": true
+      }
+    ],
+    "critics": {
+      "count": 15,
+      "pro": {
+        "text": "У каждой фракции своя тактика, и это побуждает экспериментировать.",
+        "quote": "Each faction offers a different tactical approach, encouraging players to experiment",
+        "platform": "PC",
+        "score": 90,
+        "method": "reference"
+      },
+      "con": {
+        "text": "В первых миссиях на игрока разом обрушиваются уведомления и обучающие подсказки.",
+        "quote": "early missions are overwhelmed with simultaneous notifications and tutorials.",
+        "platform": "PC",
+        "score": 60,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 17,
+      "pro": {
+        "text": "Игра точно передаёт характер каждой фракции.",
+        "quote": "Captures the 40k feel of each faction very accurately.",
+        "platform": "PC",
+        "score": 10,
+        "method": "reference"
+      },
+      "con": {
+        "text": "В интерфейсе каждый раз приходится заново искать нужное улучшение.",
+        "quote": "UI which makes you search for the upgrades every single time.",
+        "platform": "PC",
+        "score": 6,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497788856,
+    "video": {
+      "state": "limited",
+      "searched": 20,
+      "matched": 16,
+      "id": "m3DoUXi83eU",
+      "views": 630511,
+      "title": "First look at DAWN OF WAR 4 | WARHAMMER",
+      "channel": "MoreBurntPeanut"
+    }
+  },
+  {
+    "slug": "dragon-quest-monsters-the-withered-world",
+    "title": "Dragon Quest Monsters: The Withered World",
+    "released": "2026-12-03",
+    "description": "In this RPG, you befriend monsters from the DRAGON QUEST series, raise them up, synthesize new creatures, and pit them against other monsters in battle. Join fledgling monster wranglers Bianca and Nera as they set off on the adventure of a lifetime.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1790868788.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1795976033.jpg",
+    "trailer": null,
+    "developers": [
+      "TOSE"
+    ],
+    "genres": [
+      "Trainer RPG"
+    ],
+    "series": [
+      "Dragon Quest Monsters"
+    ],
+    "platforms": [
+      {
+        "id": 1400917334,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": true,
+        "meta": 75,
+        "user": 7,
+        "votes": 43,
+        "checked": true
+      },
+      {
+        "id": 1400917336,
+        "name": "Xbox Series X",
+        "slug": "xbox-series-x",
+        "lead": false,
+        "meta": 66,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      },
+      {
+        "id": 1400917333,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": false,
+        "meta": 72,
+        "user": null,
+        "checked": true,
+        "votes": 1
+      },
+      {
+        "id": 1400917332,
+        "name": "PC",
+        "slug": "pc",
+        "lead": false,
+        "meta": 80,
+        "user": null,
+        "checked": true,
+        "votes": 1
+      },
+      {
+        "id": 1400917335,
+        "name": "Nintendo Switch",
+        "slug": "nintendo-switch",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      }
+    ],
+    "critics": {
+      "count": 18,
+      "pro": {
+        "text": "В игре огромный выбор существ, а синтез монстров надолго увлекает.",
+        "quote": "enormous collection of creatures, highly addictive synthesis system",
+        "platform": "Nintendo Switch 2",
+        "score": 84,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Бои слишком лёгкие и редко проверяют сильную команду на прочность.",
+        "quote": "easy battles rarely put your best lineups to the test",
+        "platform": "Nintendo Switch 2",
+        "score": 73,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 12,
+      "pro": {
+        "text": "Очень сильных монстров удаётся создать уже на раннем этапе игры.",
+        "quote": "you can create powerhouse or favorite monsters surprisingly early.",
+        "platform": "Nintendo Switch 2",
+        "score": 10,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Предметы, облегчающие прокачку, продаются за отдельную плату.",
+        "quote": "selling items that make leveling up easier as paid DLC.",
+        "platform": "Nintendo Switch 2",
+        "score": 0,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497793641,
+    "video": {
+      "state": "limited",
+      "searched": 20,
+      "matched": 12,
+      "id": "0Z2bnM7paCk",
+      "views": 41476,
+      "title": "Dragon Quest Monsters The Withered World Part 1 A NEW WORLD! Gameplay Walkthrough",
+      "channel": "HeroVoltsy"
+    }
+  },
+  {
+    "slug": "apple-crumble",
+    "title": "Apple Crumble",
+    "released": "2026-12-02",
+    "description": "It’s your grandma’s 84th birthday party and nobody is trying to murder her. Stop suspecting your family members, and don’t worry about the strange man in your bedroom. A new creepy-cozy mystery thriller from the creators of Duck Detective.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796762364.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/6/12/6-1-1245181-52.jpg",
+    "trailer": null,
+    "developers": [
+      "Happy Broccoli Games"
+    ],
+    "genres": [
+      "First-Person Adventure"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400918878,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 73,
+        "user": null,
+        "votes": 1,
+        "checked": true
+      }
+    ],
+    "critics": {
+      "count": 4,
+      "pro": {
+        "text": "История в равной мере смешит и трогает до слёз.",
+        "quote": "beautifully told, managing to be funny and heart-wrenching in equal measure.",
+        "platform": "PC",
+        "score": 90,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Сюжетный поворот легко предугадать, а главная мысль теряется.",
+        "quote": "a predictable twist, but the burial of its own thematic heart.",
+        "platform": "PC",
+        "score": 50,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 0,
+      "pro": null,
+      "con": null
+    },
+    "updated": 1797497793643,
+    "video": {
+      "state": "limited",
+      "searched": 20,
+      "matched": 6,
+      "id": "qROIrTIIljA",
+      "views": 291,
+      "title": "Cozy Knives Out?! | Apple Crumble Full Playthrough",
+      "channel": "Kat Rose"
+    }
+  },
+  {
+    "slug": "crymelight",
+    "title": "CRYMELIGHT",
+    "released": "2026-12-01",
+    "description": "CRYMELIGHT is a roguelike action game set in the world of the afterlife, where girls confront their sins as they fight to gain their freedom.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1793814050.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1793814040.jpg",
+    "trailer": null,
+    "developers": [
+      "FuRyu"
+    ],
+    "genres": [
+      "Roguelike"
+    ],
+    "series": [
+      "CRY (FuRyu Series)"
+    ],
+    "platforms": [
+      {
+        "id": 1400908529,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 1
+      },
+      {
+        "id": 1400908580,
+        "name": "PC",
+        "slug": "pc",
+        "lead": true,
+        "meta": 69,
+        "user": 7.8,
+        "votes": 4,
+        "checked": true
+      },
+      {
+        "id": 1400908581,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": false,
+        "meta": null,
+        "user": null,
+        "checked": true,
+        "votes": 0
+      }
+    ],
+    "critics": {
+      "count": 4,
+      "pro": {
+        "text": "Система Crime Card поощряет эксперименты и мастерство.",
+        "quote": "clever Crime Card mechanics that reward experimentation and mastery.",
+        "platform": "PC",
+        "score": 80,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Сражения повторяются, а сложность порой резко подскакивает.",
+        "quote": "The game's repetitive fights, difficulty spikes",
+        "platform": "PC",
+        "score": 74,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 2,
+      "pro": {
+        "text": "Художественное оформление остаётся одним из немногих достоинств игры.",
+        "quote": "游戏除了美术以外能带来的正向反馈很少",
+        "platform": "PC",
+        "score": 4,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Ради роста характеристик приходится раз за разом погибать.",
+        "quote": "在不停的数值挫败中死亡积累数值",
+        "platform": "PC",
+        "score": 4,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497795131,
+    "video": {
+      "state": "limited",
+      "searched": 20,
+      "matched": 7,
+      "id": "5ezxHMJ1P74",
+      "views": 1289,
+      "title": "💜 CRYMELIGHT PS5 Gameplay & Walkthrough Part 1 | Dark Alice in Wonderland Roguelike Action! 🌹",
+      "channel": "R3D Gaming"
+    }
+  },
+  {
+    "slug": "hela-of-mice-and-magic",
+    "title": "Hela: of Mice & Magic",
+    "released": "2026-12-01",
+    "description": "Get ready for a cozy journey in \"Hela\", where you'll step into the tiny paws of a brave mouse, the beloved familiar of a witch who needs your help. \r\n\r\nWander through an enchanting Scandinavian landscape filled with puzzles to solve, potions to brew, and quests to complete, all to aid your ailing witch. Whether you play alone or with friends, you're in for a treat filled with magic, companionship, and loads of charm.\r\n\r\n\"Hela\" offers a delightful mix of adventure and relaxation. Enjoy exploring vast, open spaces, engaging in light-hearted play, and experiencing the simple pleasure of being a part of a caring community.",
+    "cover": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796067775.jpg",
+    "art": "https://www.metacritic.com/a/img/catalog/provider/7/2/7-1796067701.jpg",
+    "trailer": null,
+    "developers": [
+      "Windup Games"
+    ],
+    "genres": [
+      "Open-World Action"
+    ],
+    "series": [],
+    "platforms": [
+      {
+        "id": 1400785671,
+        "name": "PlayStation 5",
+        "slug": "playstation-5",
+        "lead": true,
+        "meta": 75,
+        "user": 8.1,
+        "votes": 69,
+        "checked": true
+      },
+      {
+        "id": 1400785673,
+        "name": "Xbox Series X",
+        "slug": "xbox-series-x",
+        "lead": false,
+        "meta": 78,
+        "user": null,
+        "checked": true,
+        "votes": 2
+      },
+      {
+        "id": 1400785675,
+        "name": "PC",
+        "slug": "pc",
+        "lead": false,
+        "meta": 81,
+        "user": 7.6,
+        "checked": true,
+        "votes": 7
+      },
+      {
+        "id": 1400853175,
+        "name": "Nintendo Switch 2",
+        "slug": "nintendo-switch-2",
+        "lead": false,
+        "meta": 71,
+        "user": 5.6,
+        "checked": true,
+        "votes": 5
+      }
+    ],
+    "critics": {
+      "count": 15,
+      "pro": {
+        "text": "Игра особенно хороша в локальном кооперативе.",
+        "quote": "it truly shines in local co-op",
+        "platform": "PlayStation 5",
+        "score": 70,
+        "method": "reference"
+      },
+      "con": {
+        "text": "В одиночку мешают неудобное управление и непонятное поведение клонов.",
+        "quote": "a single player struggling with awkward controls and unintelligible clones.",
+        "platform": "PlayStation 5",
+        "score": 60,
+        "method": "reference"
+      }
+    },
+    "users": {
+      "count": 14,
+      "pro": {
+        "text": "Чем ближе к краю карты, тем сложнее проводить ритуалы.",
+        "quote": "they get harder the closer to the edge of map you go",
+        "platform": "PlayStation 5",
+        "score": 10,
+        "method": "reference"
+      },
+      "con": {
+        "text": "Иногда меню не открывалось или застревала камера.",
+        "quote": "Encountered multiple bugs where menus wouldn't load or the camera got stuck.",
+        "platform": "PlayStation 5",
+        "score": 5,
+        "method": "reference"
+      }
+    },
+    "updated": 1797497797548,
+    "video": {
+      "state": "limited",
+      "searched": 20,
+      "matched": 9,
+      "id": "3F8zqTwiiqE",
+      "views": 38015,
+      "title": "Hela: of Mice & Magic | Co-Op Let's Play",
+      "channel": "The Co-Op Bros"
+    }
+  }
+]

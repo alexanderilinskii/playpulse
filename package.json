@@ -1,0 +1,22 @@
+{
+  "name": "playpulse",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch --watch-path=web --watch-path=src --watch-path=worker scripts/server.js",
+    "start": "node scripts/server.js",
+    "sync": "node scripts/sync.js",
+    "build": "node scripts/build.js",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "node --test test/*.test.js",
+    "check": "npm test && npm run build && npm run validate"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "lucide": "0.577.0"
+  }
+}

@@ -1,0 +1,38 @@
+name: Hourly import
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: playpulse-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'alexanderilinskii/playpulse'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install caption reader
+        id: video
+        continue-on-error: true
+        run: pip install -r video/requirements.txt
+      - name: Collect 20 releases
+        env:
+          PLAYPULSE_KEY: ${{ secrets.PLAYPULSE_KEY }}
+          PLAYPULSE_URL: https://playpulse-games.ruralbeech16.chatgpt.site
+          VIDEO: ${{ steps.video.outcome == 'success' && 'on' || 'off' }}
+          LLM_URL: ${{ vars.LLM_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_KEY: ${{ secrets.LLM_KEY }}
+        run: node scripts/sync.js
