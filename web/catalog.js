@@ -10,6 +10,10 @@ export function select(games,query,filter,sort) {
   const rate=g=>platform(g,filter)?.[sort] ?? -1
   return list.sort((a,b)=>{
     if(sort==='title') return a.title.localeCompare(b.title)
+    if(sort==='featured') {
+      const priority=g=>Number(!!g.cover)*4+Number(platform(g,filter)?.meta!=null)*2+Number(g.reviewCount>0)
+      return priority(b)-priority(a)||(b.released||'').localeCompare(a.released||'')
+    }
     if(sort==='new') return (b.released||'').localeCompare(a.released||'')
     return rate(b)-rate(a)
   })

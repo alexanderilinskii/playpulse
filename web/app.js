@@ -17,7 +17,7 @@ const time=t=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-d
 const number=n=>n.toLocaleString('ru-RU')
 const tab=()=>location.hash.slice(1).split('/')[0]||'catalog'
 const ext=(href,label,cls='')=>'<a class="'+cls+'" rel="noopener noreferrer" target="_blank" href="'+html(href)+'">'+label+'</a>'
-let games=[],slide=0,filter='',sort='new',view='grid',amount=30,monitor=null,noticeTimer,pollTimer,scrollTop=0,previousTab='catalog'
+let games=[],slide=0,filter='',sort='featured',view='grid',amount=30,monitor=null,noticeTimer,pollTimer,scrollTop=0,previousTab='catalog'
 let saved=new Set()
 try{ saved=new Set(JSON.parse(localStorage.playpulse || '[]')) }catch{}
 const request=async (path,post=false)=>{
@@ -76,7 +76,7 @@ function catalogue(){
     '<span class="count">'+list.length+'</span></h2><div class="controls row"><label class="select">'+icon('gamepad-2')+
     '<select aria-label="Платформа" id="filter">'+option('','Все платформы',filter)+Array.from(platforms).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>option(k,v,filter)).join('')+'</select>'+icon('chevron-down')+'</label>'+
     '<label class="select">'+icon('arrow-down-wide-narrow')+'<select aria-label="Сортировка" id="sort">'+
-    Object.entries({new:'Сначала новые',meta:'По Metascore',user:'По User Score',title:'По названию'}).map(([k,v])=>option(k,v,sort)).join('')+'</select>'+icon('chevron-down')+'</label>'+
+    Object.entries({featured:'Сначала с оценкой',new:'Сначала новые',meta:'По Metascore',user:'По User Score',title:'По названию'}).map(([k,v])=>option(k,v,sort)).join('')+'</select>'+icon('chevron-down')+'</label>'+
     '<div class="toggle">'+['grid','list'].map((v,i)=>'<button data-view="'+v+'" aria-label="'+(i?'Список':'Плитка')+'" aria-pressed="'+(v===view)+'">'+icon(i?'list':'layout-grid')+'</button>').join('')+'</div></div></div>'+
     (list.length?'<div class="games '+view+'">'+list.slice(0,amount).map(g=>card(g)).join('')+'</div>'+
     (list.length>amount?'<button class="more" id="more">Показать ещё</button>':''):

@@ -136,9 +136,16 @@ export function createLoader(interval = 600) {
       next = start + interval
       await pause(Math.max(0, start - Date.now()))
       try {
-        const r = await fetch(ORIGIN+path,{signal:AbortSignal.timeout(16000),redirect:'error',
+        const r = await fetch(ORIGIN+path,{signal:AbortSignal.timeout(16000),redirect:'manual',
           headers:{'Accept':'text/html','User-Agent':'Playpulse/1.0 (+https://github.com/alexanderilinskii/playpulse)'}})
         if (r.ok) return await r.text()
+        if ([301,302,307,308].includes(r.status)) {
+          const url=new URL(r.headers.get('location'),ORIGIN)
+          if (url.origin===ORIGIN && /^\/(game|browse\/game)\//.test(url.pathname)) {
+            path=url.pathname+url.search
+            if (i<2) continue
+          }
+        }
         const error = Error('Metacritic HTTP ' + r.status)
         error.stop = r.status < 500 && r.status !== 429
         if (r.status === 429) {

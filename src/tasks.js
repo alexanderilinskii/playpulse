@@ -20,6 +20,7 @@ export async function execute(job,env,load=createLoader(),sample=[]) {
     }
     return {game}
   } catch(err) {
+    console.error('Collector', job.slug || 'listing', err.name, err.message.slice(0,160))
     return {error:err.message.startsWith('Metacritic') ? err.message : 'Источник временно недоступен'}
   }
 }
