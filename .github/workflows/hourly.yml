@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      missing_surveys:
+        description: Only add topic analysis to older records
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -24,12 +29,19 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install caption reader
+        if: ${{ !inputs.missing_surveys }}
         id: video
         continue-on-error: true
         run: pip install -r video/requirements.txt
-      - name: Collect 20 releases
+      - name: Sync catalog or enrich missing records
         env:
           PLAYPULSE_KEY: ${{ secrets.PLAYPULSE_KEY }}
           PLAYPULSE_URL: https://playpulse-games.ruralbeech16.chatgpt.site
           VIDEO: ${{ steps.video.outcome == 'success' && 'on' || 'off' }}
-        run: node scripts/sync.js
+          MISSING: ${{ inputs.missing_surveys }}
+        run: |
+          if [ "$MISSING" = "true" ]; then
+            node scripts/sync.js --missing-surveys
+          else
+            node scripts/sync.js
+          fi

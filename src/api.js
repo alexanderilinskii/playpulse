@@ -1,5 +1,16 @@
 import surveys from '../sample/surveys.json' with { type: 'json' }
-import { start, status, records, claim, complete, putVideo, videoBacklog, initSample } from './store.js'
+import {
+  missingSurveys,
+  attachSurvey,
+  start,
+  status,
+  records,
+  claim,
+  complete,
+  putVideo,
+  videoBacklog,
+  initSample,
+} from './store.js'
 import { similar } from './insights.js'
 import { slugOK } from './metacritic.js'
 import { step } from './tasks.js'
@@ -20,7 +31,7 @@ export async function api(req, env, ctx, sample) {
         games.map(({ slug, users, critics, history, updated, survey, video }) => {
           const snapshot = survey ? null : surveys[slug]
           const source = survey || snapshot?.survey || null
-          const at = survey ? updated : snapshot?.at
+          const at = survey ? (survey.at ?? updated) : snapshot?.at
           return {
             slug,
             users,
@@ -63,6 +74,9 @@ export async function api(req, env, ctx, sample) {
       return denied()
     if (Number(req.headers.get('Content-Length')) > 256000) return json({}, 413)
     const body = await req.json()
+    if (path === '/api/internal/missing-surveys') return json(await missingSurveys(db))
+    if (path === '/api/internal/attach-survey' && slugOK(body.slug))
+      return json(await attachSurvey(db, body))
     if (path === '/api/internal/backlog') return json(await videoBacklog(db))
     if (path === '/api/internal/start') return json(await start(db, 'schedule'))
     if (path === '/api/internal/claim') return json(await claim(db))

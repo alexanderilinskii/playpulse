@@ -140,7 +140,10 @@ export async function complete(db, { id, key }, { queue, game, error }, now = Da
         if (!old?.survey && first?.survey && first.at <= now)
           history.set(dayOf(first.at), { day: dayOf(first.at), ...first.survey.mood })
         if (old?.survey && old.updated)
-          history.set(dayOf(old.updated), { day: dayOf(old.updated), ...old.survey.mood })
+          history.set(dayOf(old.survey.at ?? old.updated), {
+            day: dayOf(old.survey.at ?? old.updated),
+            ...old.survey.mood,
+          })
         history.set(r.day, { day: r.day, ...game.survey.mood })
         game = {
           ...game,
@@ -217,4 +220,31 @@ export async function putVideo(db, slug, video) {
     slug,
     video.text ? 1 : 0,
   ).run()
+}
+
+// Catch up catalog entries imported before topic analysis was introduced.
+// Do not spend a daily import slot or write over a concurrent scheduled refresh.
+export async function missingSurveys(db) {
+  const candidates = await rows(
+    db,
+    "SELECT slug,updated FROM games WHERE json_type(record,'$.survey') IS NULL ORDER BY updated,slug LIMIT 60",
+  )
+  return candidates.filter((g) => !Object.hasOwn(snapshots, g.slug)).slice(0, 40)
+}
+export async function attachSurvey(db, { slug, updated, survey }, now = Date.now()) {
+  if (
+    !Number.isFinite(updated) ||
+    !Array.isArray(survey?.counts) ||
+    !Array.isArray(survey.groups) ||
+    !survey.mood
+  )
+    return false
+  const result = await sql(
+    db,
+    "UPDATE games SET record=json_set(record,'$.survey',json(?)) WHERE slug=? AND updated=? AND json_type(record,'$.survey') IS NULL",
+    json({ ...survey, at: now }),
+    slug,
+    updated,
+  ).run()
+  return (result.meta?.changes ?? result.changes) === 1
 }

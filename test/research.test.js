@@ -135,3 +135,33 @@ test('daily history retains only the latest 30 real UTC day observations', async
   assert.equal(history.at(-1).day, '2027-02-01')
   assert.equal(history.at(-1).total, 28)
 })
+
+test('legacy analysis is protected, idempotent and cannot rewrite other card fields', async (t) => {
+  const DB = sqlite(':memory:')
+  t.after(() => DB.close())
+  const item = { ...sample[1], slug: 'legacy' }
+  const request = async (path, data = {}, token = 'test') =>
+    api(
+      new Request('https://app.example/api/internal/' + path, {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + token },
+        body: JSON.stringify(data),
+      }),
+      { DB, PLAYPULSE_KEY: 'test' },
+      {},
+      [],
+    )
+  await api(new Request('https://app.example/api/games'), { DB }, {}, [item, sample[0]])
+  assert.equal((await request('missing-surveys', {}, 'other')).status, 403)
+  const pending = await (await request('missing-surveys')).json()
+  assert.deepEqual(pending, [{ slug: 'legacy', updated: item.updated }])
+  const attach = async (updated) =>
+    (await request('attach-survey', { slug: 'legacy', updated, survey: stage.survey })).json()
+  assert.equal(await attach(item.updated - 1), false)
+  assert.equal(await attach(item.updated), true)
+  assert.equal(await attach(item.updated), false)
+  const { survey, ...rest } = await getGame(DB, item.slug)
+  assert.deepEqual(rest, item)
+  assert.ok(survey.at)
+  assert.deepEqual(await (await request('missing-surveys')).json(), [])
+})

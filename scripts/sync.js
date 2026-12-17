@@ -1,5 +1,6 @@
+import { scan } from '../src/signals.js'
 import { execute } from '../src/tasks.js'
-import { createLoader, pause } from '../src/metacritic.js'
+import { createLoader, collectGame, pause } from '../src/metacritic.js'
 import { claim, complete, initSample, start, status, putVideo, videoBacklog } from '../src/store.js'
 import { sqlite } from './sqlite.js'
 import { videoSummary } from '../src/video.js'
@@ -21,6 +22,28 @@ async function call(action, payload = {}) {
   })
   if (!response.ok) throw Error('Import endpoint HTTP ' + response.status)
   return response.json()
+}
+if (process.argv.includes('--missing-surveys')) {
+  if (!remote) throw Error('Requires the hosted catalog')
+  const load = createLoader(800)
+  const games = await call('missing-surveys')
+  let saved = 0
+  for (const game of games) {
+    try {
+      const { reviews } = await collectGame(game.slug, load)
+      const survey = scan(reviews)
+      if (await call('attach-survey', { ...game, survey })) saved++
+      console.log(
+        game.slug,
+        survey.counts.reduce((s, c) => s + c.total, 0),
+        'texts',
+      )
+    } catch (e) {
+      console.warn('Skipped', game.slug, e.message.slice(0, 100))
+    }
+  }
+  console.log('Added topic analysis', saved, '/', games.length)
+  process.exit(saved === games.length ? 0 : 1)
 }
 const db = remote ? null : sqlite()
 if (db) await initSample(db, sample)
