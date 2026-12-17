@@ -1,3 +1,6 @@
+import bundled from '../sample/analysis.json' with { type: 'json' }
+import { signature, version, highlights } from './intelligence.js'
+import { pendingAI, attachAI, withSurvey } from './store.js'
 import surveys from '../sample/surveys.json' with { type: 'json' }
 import {
   missingSurveys,
@@ -19,21 +22,42 @@ const json = (value, code = 200) =>
   Response.json(value, { status: code, headers: { 'Cache-Control': 'no-store' } })
 const denied = () => json({ error: 'Доступ закрыт' }, 403)
 
+function intelligence(game) {
+  const ai = game.ai || bundled[game.slug]
+  return ai?.version === version && ai.signature === signature(withSurvey(game)) ? ai : null
+}
+
 export async function api(req, env, ctx, sample) {
   const db = env.DB
   const { pathname: path, origin } = new URL(req.url)
   if (req.method === 'GET') {
     if (path === '/api/status') return json(await status(db))
+    if (path === '/api/index') {
+      await initSample(db, sample)
+      return json(
+        Object.fromEntries(
+          (await records(db)).map((g) => [
+            g.slug,
+            { updated: g.updated, index: intelligence(g)?.index || [] },
+          ]),
+        ),
+      )
+    }
     if (path === '/api/research') {
       await initSample(db, sample)
       const games = await records(db)
       return json(
-        games.map(({ slug, users, critics, history, updated, survey, video }) => {
+        games.map((game) => {
+          const { slug, users, critics, history, updated, survey, video } = game
+          const ai = intelligence(game)
           const snapshot = survey ? null : surveys[slug]
           const source = survey || snapshot?.survey || null
           const at = survey ? (survey.at ?? updated) : snapshot?.at
           return {
             slug,
+            updated,
+            plans: ai?.plans,
+            indexed: ai?.index.length,
             users,
             critics,
             video: video?.text ? video : null,
@@ -53,7 +77,7 @@ export async function api(req, env, ctx, sample) {
       await initSample(db, sample)
       const games = await records(db)
       return json(
-        games.map(({ description, critics, users, series, video, history, survey, ...g }) => ({
+        games.map(({ description, critics, users, series, video, history, survey, ai, ...g }) => ({
           ...g,
           hasVideo: !!video?.text,
           reviewCount: critics.count + users.count,
@@ -62,9 +86,15 @@ export async function api(req, env, ctx, sample) {
     }
     const slug = path.split('/')[3]
     if (path === '/api/games/' + slug && slugOK(slug)) {
-      const games = await records(db)
+      const games = (await records(db)).map((g) => ({ ...g, ai: intelligence(g) }))
       const game = games.find((g) => g.slug === slug)
-      if (game) return json({ ...game, similar: similar(game, games) })
+      if (game)
+        return json({
+          ...game,
+          ai: undefined,
+          highlights: highlights(withSurvey(game)),
+          similar: similar(game, games),
+        })
     }
     return json({ error: 'Нет такой записи' }, 404)
   }
@@ -74,6 +104,8 @@ export async function api(req, env, ctx, sample) {
       return denied()
     if (Number(req.headers.get('Content-Length')) > 256000) return json({}, 413)
     const body = await req.json()
+    if (path === '/api/internal/pending-ai') return json(await pendingAI(db))
+    if (path === '/api/internal/attach-ai' && slugOK(body.slug)) return json(await attachAI(db, body))
     if (path === '/api/internal/missing-surveys') return json(await missingSurveys(db))
     if (path === '/api/internal/attach-survey' && slugOK(body.slug))
       return json(await attachSurvey(db, body))

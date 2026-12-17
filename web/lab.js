@@ -2,7 +2,10 @@ import { topics, report, ticket, jira, detect } from '../src/signals.js'
 import { issues, ask, questions } from '../src/research.js'
 import { evaluate } from '../src/quality.js'
 import { short } from './catalog.js'
-import { generation, cancelModel } from './local.js'
+import { compute, cancelModel } from './local.js'
+import { draft, qaRequest } from '../src/planner.js'
+import { compose, evidenceFor } from '../src/answer.js'
+import vectors from '../sample/vectors.json' with { type: 'json' }
 const tabs = {
   qa: 'Проверка QA',
   ask: 'Ask Playpulse',
@@ -189,9 +192,8 @@ function qa(games, [slug, key, p]) {
     (task
       ? '<details class="ticket"><summary>Показать задачу для QA</summary><h3>' +
         h(task.summary) +
-        '</h3><p>Гипотеза из отзывов. Нужна проверка на актуальной сборке.</p><p>' +
-        h(topics[topic][2]) +
-        '</p><p><strong>Что измерить</strong><br>' +
+        '</h3><p>Воспроизведение пока не подтверждено.</p><div id="qa-draft"></div>' +
+        '<details class="agent"><summary>Уточнить сценарий с Qwen3</summary><label>Условия проверки<input id="context" maxlength="160" placeholder="Например, после сворачивания игры"></label><p class="explain">Модель выберет сценарий по цитатам и вашим условиям. Первый запуск в браузере загрузит около 630 МБ.</p><button class="secondary" id="qa-create">Подобрать сценарий</button><p id="qa-state" role="status"></p></details><p><strong>Что измерить</strong><br>' +
         h(topics[topic][3]) +
         ' по сравнению с предыдущей сборкой.</p><div class="labrow"><button class="primary" id="csv">CSV для Jira</button><button class="secondary" id="copy-task">Скопировать</button></div><p id="copy-note" role="status"></p></details>' +
         records +
@@ -230,6 +232,40 @@ function qa(games, [slug, key, p]) {
     .querySelectorAll('[data-topic]')
     .forEach((b) => (b.onclick = () => go(b.dataset.topic, platform)))
   if (!task) return
+  const original = task.details
+  function showPlan(id) {
+    const plan = draft(g, topic, platform, id)
+    if (!plan) {
+      el('qa-draft').textContent = topics[topic][2]
+      return
+    }
+    el('qa-draft').innerHTML =
+      '<div class="overline">План проверки · Qwen3</div><p>' +
+      h(plan.hypothesis) +
+      '</p><ol>' +
+      plan.steps.map((x) => '<li>' + h(x) + '</li>').join('') +
+      '</ol>'
+    task.details = original.replace(topics[topic][2], () =>
+      ['План проверки · Qwen3', plan.hypothesis, ...plan.steps.map((x, i) => i + 1 + '. ' + x)].join(
+        '\n',
+      ),
+    )
+  }
+  showPlan(g.plans?.[topic])
+  el('qa-create').onclick = async (e) => {
+    const state = el('qa-state')
+    try {
+      const { choice } = await compute(e.currentTarget, state, {
+        task: 'qa',
+        request: qaRequest(topic, r.groups, el('context').value),
+      })
+      if (!state.isConnected) return
+      showPlan(choice)
+      state.textContent = 'План обновлён. Эти же шаги войдут в CSV.'
+    } catch (err) {
+      state.textContent = err.message
+    }
+  }
   el('csv').onclick = () => {
     const url = URL.createObjectURL(new Blob([jira(task)], { type: 'text/csv;charset=utf-8' }))
     const a = document.createElement('a')
@@ -248,9 +284,12 @@ function qa(games, [slug, key, p]) {
     }
   }
 }
-function askPage(games, [q]) {
+function askPage(games, [q], request, search = null) {
   const query = (q || 'Что пишут о вылетах в Stage Tour?').slice(0, 240)
-  const { summary, scope, docs } = ask(games, query)
+  const { summary, scope, docs } = ask(games, query, search)
+  const cached = Object.hasOwn(vectors, query)
+  const indexed = games.reduce((n, g) => n + (g.indexed || 0), 0)
+  const direct = docs.some((d) => d.ratings || d.video || (d.topic && !search))
   page().innerHTML =
     '<div class="ask-wrap"><div class="labtitle"><div><h1>Ask Playpulse</h1><p>Поиск по оценкам, темам и цитатам из ' +
     games.length +
@@ -261,21 +300,44 @@ function askPage(games, [q]) {
     h(query) +
     '"><button class="primary">Спросить</button></form>' +
     '<div class="labrow prompts">' +
-    questions.map((x) => '<button>' + h(x) + '</button>').join('') +
+    [...Object.keys(vectors), ...questions.slice(0, 3)]
+      .map((x) => '<button>' + h(x) + '</button>')
+      .join('') +
     '</div>' +
-    '<section class="labbox answer"><div class="overline">По данным каталога ' +
+    '<div class="ai-tools"><div class="labrow">' +
+    (!direct && indexed
+      ? '<button id="semantic" class="secondary">' +
+        (search ? 'Вернуть быстрый поиск' : 'Найти по смыслу') +
+        '</button>'
+      : '') +
+    (docs.length ? '<button class="secondary" id="generate">Разбор с Qwen3</button>' : '') +
+    '</div><p class="explain">' +
+    (direct
+      ? 'Фильтры и счётчики сохранены. '
+      : 'В индексе ' +
+        indexed +
+        ' фрагментов. ' +
+        (cached ? 'Для этого примера вектор уже готов. ' : 'MiniLM · около 135 МБ. ')) +
+    (docs.length ? 'Qwen3 · около 630 МБ. ' : '') +
+    'Модели загружаются по кнопке и работают в браузере.</p><div role="status" id="model-status"></div></div>' +
+    '<section class="labbox answer"><div class="overline">' +
+    (search ? 'MiniLM + BM25 · ' : 'По данным каталога ') +
     h(scope) +
     '</div><h2>' +
     h(summary) +
-    '</h2>' +
+    '</h2><div id="synthesis" aria-live="polite"></div>' +
     docs
       .map(
         (d, i) =>
-          '<article class="doc"><div class="labrow between">' +
+          '<article class="doc" id="evidence-' +
+          (i + 1) +
+          '"><div class="labrow between">' +
           title(d.game) +
           '<span>[' +
           (i + 1) +
-          ']</span></div><p>' +
+          ']' +
+          (d.similarity != null ? ' · cos ' + d.similarity.toFixed(2).replace('.', ',') : '') +
+          '</span></div><p>' +
           h(d.text) +
           '</p>' +
           (d.ratings
@@ -297,9 +359,6 @@ function askPage(games, [q]) {
       )
       .join('') +
     '</section>' +
-    (docs.length > 1
-      ? '<details class="labbox method"><summary>Выбрать ключевой источник с Qwen</summary><p>Qwen 2.5 0.5B работает на процессоре устройства. Первый запуск загрузит около 550 МБ. Модель выберет одну из первых четырёх записей. Текст и ссылка берутся из каталога.</p><button class="secondary" id="generate">Запустить Qwen</button><p role="status" id="generation"></p></details>'
-      : '') +
     '<p class="explain">Быстрый ответ формируют фильтры и поиск BM25 по сводкам. Число упоминаний считается по размеченным текстам. Платформу можно указать в вопросе.</p></div>'
   const send = (v) => {
     if (v.trim()) location.hash = '#ask/' + encodeURIComponent(v.trim())
@@ -311,7 +370,77 @@ function askPage(games, [q]) {
   page()
     .querySelectorAll('.prompts button')
     .forEach((b) => (b.onclick = () => send(b.textContent)))
-  if (docs.length > 1) generation(el('generate'), el('generation'), query, docs)
+  const status = el('model-status')
+  async function semantic(button) {
+    if (search) {
+      askPage(games, [query], request, false)
+      return
+    }
+    try {
+      const vector = cached
+        ? vectors[query]
+        : (await compute(button, status, { task: 'embed', question: query })).vector
+      if (!status.isConnected) return
+      status.textContent = 'Сопоставляем с индексом…'
+      const index = await request('index')
+      if (!status.isConnected) return
+      askPage(games, [query], request, { vector, index })
+    } catch (error) {
+      status.textContent = error.message
+    }
+  }
+  if (el('semantic')) el('semantic').onclick = (e) => semantic(e.currentTarget)
+  if (cached && search === null && el('semantic')) semantic(el('semantic'))
+  if (el('generate'))
+    el('generate').onclick = async (e) => {
+      try {
+        const { plan } = await compute(e.currentTarget, status, {
+          task: 'answer',
+          question: query,
+          records: evidenceFor(docs),
+        })
+        if (!status.isConnected) return
+        status.textContent = ''
+        const result = compose(docs, plan)
+        const output = el('synthesis')
+        output.innerHTML =
+          '<div class="overline">Разбор Qwen3 · по источникам</div>' +
+          result.observations
+            .map(
+              (o) =>
+                '<p><button class="jump" data-jump="' +
+                o.id +
+                '">[' +
+                o.id +
+                ']</button> <b>' +
+                h(o.label) +
+                '</b> ' +
+                (o.game !== o.label ? h(o.game) + ' · ' : '') +
+                h(o.text) +
+                '</p>',
+            )
+            .join('') +
+          '<p>' +
+          h(result.caveat) +
+          '</p><strong>Следующий шаг</strong><p>' +
+          h(result.next) +
+          ' ' +
+          h(result.action) +
+          '</p>'
+        output
+          .querySelectorAll('[data-jump]')
+          .forEach(
+            (b) =>
+              (b.onclick = () =>
+                el('evidence-' + b.dataset.jump).scrollIntoView({
+                  block: 'center',
+                  behavior: 'smooth',
+                })),
+          )
+      } catch (error) {
+        status.textContent = error.message
+      }
+    }
 }
 function compare(games, [a, b, p]) {
   const get = (slug, fallback, other) =>
@@ -557,7 +686,7 @@ export async function lab(root, dest, games, request, draw) {
       page().textContent = 'Данные появятся после импорта.'
       return
     }
-    ;({ qa, ask: askPage, compare, quality })[dest](data, args)
+    ;({ qa, ask: askPage, compare, quality })[dest](data, args, request)
     draw()
   } catch (e) {
     console.error(e)

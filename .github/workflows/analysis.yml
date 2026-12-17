@@ -1,0 +1,51 @@
+name: Local AI analysis
+on:
+  workflow_run:
+    workflows: ['Hourly import']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: playpulse-analysis
+  cancel-in-progress: false
+jobs:
+  analysis:
+    if: github.repository == 'alexanderilinskii/playpulse' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 36
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read pending revisions
+        id: pending
+        env:
+          PLAYPULSE_KEY: ${{ secrets.PLAYPULSE_KEY }}
+          PLAYPULSE_URL: https://playpulse-games.ruralbeech16.chatgpt.site
+        run: |
+          node scripts/enrich.js
+          echo "count=$(node -p 'require(\"./data/pending.json\").length')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.pending.outputs.count != '0'
+        with:
+          path: data/models
+          key: minilm-2c4055b-qwen3-79346d3-q8
+      - name: Run MiniLM and Qwen3 on CPU
+        if: steps.pending.outputs.count != '0'
+        timeout-minutes: 29
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: |
+          npm ci --prefix ai --ignore-scripts --no-audit --no-fund
+          node ai/run.js
+      - name: Save completed revisions
+        if: always() && steps.pending.outcome == 'success' && steps.pending.outputs.count != '0'
+        env:
+          PLAYPULSE_KEY: ${{ secrets.PLAYPULSE_KEY }}
+          PLAYPULSE_URL: https://playpulse-games.ruralbeech16.chatgpt.site
+        run: node scripts/enrich.js --save

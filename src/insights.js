@@ -1,3 +1,4 @@
+import { excerpts, unpack, cosine } from './intelligence.js'
 import { clauses, detect, excerpt, scan } from './signals.js'
 // The public record contains a short citation, never a copy of the corpus.
 export function evidence(text) {
@@ -144,8 +145,10 @@ export async function summarize(rows, env = {}, prepared) {
 export async function analyze(game, env, prepared) {
   const { reviews, ...record } = game
   record.survey = scan(reviews)
-  for (const role of ['critics', 'users'])
-    record[role] = await summarize(reviews[role], env, prepared?.[role])
+  for (const role of ['critics', 'users']) {
+    const row = (record[role] = await summarize(reviews[role], env, prepared?.[role]))
+    if (row.count && !row.pro && !row.con) row.excerpts = excerpts(reviews[role])
+  }
   return record
 }
 
@@ -173,24 +176,32 @@ function features(g) {
 }
 export function similar(game, catalogue, n = 4) {
   const ref = features(game)
+  const vector = unpack(game.ai?.vector)
   return catalogue
     .filter((g) => g.slug !== game.slug)
     .map((g) => {
       const f = features(g)
       const match = f.map((set, k) => [...set].filter((item) => ref[k].has(item)))
-      const score = match.reduce(
+      const metadata = match.reduce(
         (s, items, k) =>
           s +
           ([10, 6, 5, 2, 3, 0.35][k] * items.length) / Math.sqrt(Math.max(1, ref[k].size * f[k].size)),
         0,
       )
+      const other = unpack(g.ai?.vector)
+      const similarity = vector && other ? cosine(vector, other) : null
+      const score = metadata + Math.max(0, (similarity ?? 0) - 0.18) * 12
       const reason =
         match[0][0] ||
         match[1][0] ||
         match[2][0] ||
         (match[3][0] ? match[3][0][0].toUpperCase() + match[3][0].slice(1) : null) ||
-        (match[4].length ? 'Общие темы' : match[5][0] || 'Другой релиз')
-      return { slug: g.slug, reason, score }
+        (similarity >= 0.4
+          ? 'Близкое описание'
+          : match[4].length
+            ? 'Общие темы'
+            : match[5][0] || 'Другой релиз')
+      return { slug: g.slug, reason, score, similarity }
     })
     .sort((a, b) => b.score - a.score || a.slug.localeCompare(b.slug))
     .slice(0, n)

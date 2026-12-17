@@ -3,8 +3,11 @@ let stop
 export function cancelModel() {
   stop?.()
 }
-function compute(button, output, payload) {
-  cancelModel()
+export function compute(button, output, payload) {
+  if (stop) {
+    stop()
+    return Promise.reject(Error('Остановлено'))
+  }
   const node = new Worker('/models.js', { type: 'module' })
   const label = button.textContent
   button.textContent = 'Остановить'
@@ -25,39 +28,6 @@ function compute(button, output, payload) {
     node.postMessage(payload, payload.audio ? [payload.audio.buffer] : [])
   })
 }
-export function generation(button, output, question, docs) {
-  button.onclick = async () => {
-    if (stop) {
-      stop()
-      return
-    }
-    const records = docs
-      .slice(0, 4)
-      .map((d, i) => ({
-        id: i + 1,
-        title: d.game.title,
-        platform: d.platform,
-        claim: d.text,
-        quote: d.quote,
-      }))
-    try {
-      const { index } = await compute(button, output, { question, records })
-      const hit = records[index]
-      output.textContent = hit
-        ? 'Выбор Qwen · [' +
-          hit.id +
-          '] ' +
-          hit.title +
-          ' — ' +
-          hit.claim +
-          (hit.quote ? ' «' + hit.quote + '»' : '')
-        : 'Нет подходящих источников.'
-    } catch (e) {
-      output.textContent = e.message
-    }
-  }
-}
-
 export const whisperPanel =
   '<details class="asr labbox"><summary>Распознать свой фрагмент · Whisper</summary><p>Выберите аудио или видео с разрешением на обработку. До 5 минут и 100 МБ. Файл остаётся в браузере. При первом запуске загружается модель и среда выполнения, около 60 МБ.</p><div class="asr-controls"><input aria-label="Файл с речью" type="file" accept="audio/*,video/*"><select aria-label="Язык речи"><option value="english">Английский</option><option value="russian">Русский</option></select><button class="primary">Распознать</button></div><div class="transcript" role="status"></div></details>'
 export function bindWhisper(root) {

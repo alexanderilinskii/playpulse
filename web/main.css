@@ -1867,3 +1867,98 @@ progress::-webkit-progress-value {
     width: 28px;
   }
 }
+.digest,
+#synthesis:not(:empty),
+#qa-draft {
+  background: linear-gradient(110deg, #bcf86a0c, transparent), #191a21;
+  border: 1px solid #bcf86a38;
+  border-radius: 16px;
+  padding: clamp(14px, 2vw, 24px);
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.digest > div:not(.overline) {
+  display: grid;
+  grid-template-columns: minmax(76px, 12%) 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.digest details,
+.digest small,
+.match-info {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.digest q {
+  display: block;
+  margin-top: 6px;
+}
+.match-info {
+  margin: -6px 0 16px;
+  max-width: 790px;
+}
+.ai-tools {
+  margin: 12px 0 18px;
+}
+.ai-tools .explain {
+  margin: 9px 0;
+}
+#model-status,
+#qa-state,
+.jump {
+  color: var(--accent);
+}
+.jump {
+  background: none;
+  border: 0;
+  padding: 2px;
+}
+#synthesis p {
+  margin: 8px 0 14px;
+}
+.agent {
+  margin: 12px 0;
+}
+.agent summary {
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 500;
+}
+.ticket[open] .agent summary {
+  background: none;
+  margin: 0 0 8px;
+}
+.agent input {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  padding: 11px;
+  margin-top: 6px;
+  border: 1px solid #454751;
+  background: #17181d;
+}
+#qa-draft ol {
+  padding-left: 20px;
+  margin: 0;
+}
+#qa-draft li + li {
+  margin-top: 10px;
+}
+.doc {
+  scroll-margin-top: 96px;
+}
+@media (max-width: 540px) {
+  .digest > div:not(.overline) {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .ai-tools .secondary {
+    flex: 1;
+    min-width: 130px;
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+}

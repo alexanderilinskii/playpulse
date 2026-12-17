@@ -364,6 +364,29 @@ function catalogue() {
   draw()
 }
 const platformLabel = (p) => html(short(p.name))
+function digest(g) {
+  if (!g.highlights?.length) return ''
+  return (
+    '<section class="digest"><div class="overline">Сводка Qwen3 · ' +
+    (g.users.count + g.critics.count) +
+    ' текстов в выборке</div>' +
+    g.highlights
+      .map(
+        (d) =>
+          '<div><strong>' +
+          (d.role === 'critics' ? 'Критики' : 'Игроки') +
+          '</strong><div>' +
+          html(d.text) +
+          '<details><summary>' +
+          html(d.platform) +
+          ' · Цитата</summary><q>' +
+          html(d.quote) +
+          '</q></details></div></div>',
+      )
+      .join('') +
+    '<small>Модель выбрала по одному фрагменту на группу. Мнения отдельных авторов могут отличаться.</small></section>'
+  )
+}
 function reviews(g, who, title) {
   const block = g[who],
     url =
@@ -529,15 +552,30 @@ async function detail(slug) {
     date(g.updated) +
     (g.platforms.some((x) => x.stale) ? ' · * предыдущая оценка' : '') +
     '</small></aside></div>' +
-    '<h2>Что говорят об игре</h2><div class="columns">' +
+    '<h2>Что говорят об игре</h2>' +
+    digest(g) +
+    '<div class="columns">' +
     reviews(g, 'critics', 'Критики') +
     reviews(g, 'users', 'Игроки') +
     '</div>' +
     '<h2>Летсплей на YouTube</h2>' +
     video(g.video) +
     whisperPanel +
-    '<h2>Похожие игры</h2><div class="games grid similar">' +
-    g.similar.map((x) => (byId(x.slug) ? card(byId(x.slug), x.reason) : '')).join('') +
+    '<h2>Похожие игры</h2>' +
+    (g.similar.some((x) => x.similarity != null)
+      ? '<p class="match-info">MiniLM сравнивает смысл описаний. Также учитываются серия, жанр, студия и платформы. Число на карточке — косинусное сходство описаний, от −1 до 1.</p>'
+      : '') +
+    '<div class="games grid similar">' +
+    g.similar
+      .map((x) =>
+        byId(x.slug)
+          ? card(
+              byId(x.slug),
+              (x.similarity == null ? '' : x.similarity.toFixed(2).replace('.', ',') + ' · ') + x.reason,
+            )
+          : '',
+      )
+      .join('') +
     '</div>'
   bindWhisper(page)
   draw()

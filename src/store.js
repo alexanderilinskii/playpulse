@@ -1,3 +1,4 @@
+import { version, validAnalysis } from './intelligence.js'
 import snapshots from '../sample/surveys.json' with { type: 'json' }
 const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10)
 const json = JSON.stringify
@@ -241,10 +242,40 @@ export async function attachSurvey(db, { slug, updated, survey }, now = Date.now
     return false
   const result = await sql(
     db,
-    "UPDATE games SET record=json_set(record,'$.survey',json(?)) WHERE slug=? AND updated=? AND json_type(record,'$.survey') IS NULL",
+    "UPDATE games SET record=json_remove(json_set(record,'$.survey',json(?)),'$.ai') WHERE slug=? AND updated=? AND json_type(record,'$.survey') IS NULL",
     json({ ...survey, at: now }),
     slug,
     updated,
+  ).run()
+  return (result.meta?.changes ?? result.changes) === 1
+}
+
+// Attach only to the exact revision that provided the evidence. A later import
+// replaces the entire record and automatically puts the new revision in the queue.
+export async function pendingAI(db) {
+  const list = await rows(
+    db,
+    `SELECT record,updated FROM games
+ WHERE COALESCE(json_extract(record,'$.ai.version'),0)<>? ORDER BY updated,slug LIMIT 40`,
+    version,
+  )
+  return list.map(({ record, updated }) => withSurvey({ ...JSON.parse(record), updated }))
+}
+export function withSurvey(game) {
+  return { ...game, survey: game.survey || snapshots[game.slug]?.survey || null }
+}
+export async function attachAI(db, { slug, updated, ai }) {
+  const g = await getGame(db, slug)
+  if (!g || !Number.isFinite(updated) || g.updated !== updated || !validAnalysis(withSurvey(g), ai))
+    return false
+  const result = await sql(
+    db,
+    `UPDATE games SET record=json_set(record,'$.ai',json(?)) WHERE slug=? AND updated=?
+ AND COALESCE(json_extract(record,'$.ai.version'),0)<>?`,
+    json(ai),
+    slug,
+    updated,
+    version,
   ).run()
   return (result.meta?.changes ?? result.changes) === 1
 }

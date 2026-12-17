@@ -1,3 +1,4 @@
+import { passages, unpack, cosine } from './intelligence.js'
 import { report, topics } from './signals.js'
 
 const roles = ['users', 'critics']
@@ -79,7 +80,35 @@ function bm25(docs, query) {
     .sort((a, b) => b.rank - a.rank)
 }
 
-export function ask(games, input) {
+// Reciprocal-rank fusion keeps incomparable model and BM25 scores separate.
+// Enforce the original platform/role constraints before either ranking.
+export function hybrid(docs, q, vector) {
+  const query = unpack(vector)
+  if (!query) return bm25(docs, q)
+  const ranked = bm25(docs, q)
+  const semantic = ranked
+    .filter((d) => d.embedding)
+    .map((d) => {
+      d.similarity = cosine(query, unpack(d.embedding))
+      return d
+    })
+    .sort((a, b) => b.similarity - a.similarity)
+  const floor = Math.max(0.4, (semantic[0]?.similarity || 0) - 0.06)
+  const order = new Map(semantic.filter((d) => d.similarity >= floor).map((d, i) => [d, i]))
+  return ranked
+    .map((d, i) => ({
+      ...d,
+      fusion: (d.rank > 0 ? 1 / (10 + i) : 0) + (order.has(d) ? 1.4 / (10 + order.get(d)) : 0),
+    }))
+    .filter(
+      (d) =>
+        d.fusion > 0 &&
+        (d.similarity == null || d.similarity >= floor || (d.similarity >= 0.33 && d.rank >= 5)),
+    )
+    .sort((a, b) => b.fusion - a.fusion)
+}
+
+export function ask(games, input, search = null) {
   const q = normalize(input).slice(0, 240)
   const topic = Object.keys(phrases).find((k) => phrases[k].test(q))
   const platform = systems.find(([re]) => re.test(q))?.[1] || ''
@@ -240,6 +269,21 @@ export function ask(games, input) {
       if (game.video?.text && !platform) docs.push({ game, text: game.video.text, video: game.video })
       continue
     }
+    if (search) {
+      const stored = search.index?.[game.slug]
+      const index = stored?.updated === game.updated ? stored?.index : null
+      for (const [i, d] of passages(game).entries()) {
+        if (
+          (role && role !== d.role) ||
+          (platform && platform !== d.platform) ||
+          (positive && d.kind !== 'pro') ||
+          (negative && d.kind !== 'con')
+        )
+          continue
+        docs.push({ ...d, game, embedding: index?.[i] })
+      }
+      continue
+    }
     for (const who of role ? [role] : roles) {
       for (const kind of positive ? ['pro'] : negative ? ['con'] : ['pro', 'con']) {
         const item = game[who][kind]
@@ -247,8 +291,10 @@ export function ask(games, input) {
       }
     }
   }
-  const ranked = bm25(docs, q)
-  const results = ranked.filter((d) => d.rank > 0 || exact || positive || negative || video).slice(0, 5)
+  const ranked = search && !video ? hybrid(docs, q, search.vector) : bm25(docs, q)
+  const results = ranked
+    .filter((d) => d.fusion > 0 || d.rank > 0 || exact || positive || negative || video)
+    .slice(0, 5)
   if (!results.length) return empty
   const best = results[0]
   return {
