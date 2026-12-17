@@ -29,6 +29,8 @@ def rank(game, results):
             continue
         if len(words) <= 2 and re.sub(r"[^\w]","",game.lower()) not in re.sub(r"[^\w]","",title.lower()):
             continue
+        if " - " in game and not (tokens(game.rsplit(" - ",1)[1]) & tokens(title)):
+            continue
         match = words & tokens(title)
         if len(match) < min(2,len(words)) or len(match) < .57 * len(words):
             continue

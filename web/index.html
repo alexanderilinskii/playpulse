@@ -1,18 +1,54 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c0d11"><title>Playpulse · Каталог игр</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c1f96a'/%3E%3Cpath d='m8 6 16 10-16 10z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://www.metacritic.com">
-<link rel="stylesheet" href="/main.css"><script type="module" src="/app.js"></script></head>
-<body><header><div class="wrap bar">
-<a class="brand" href="#catalog" aria-label="Playpulse, на главную"><svg viewBox="0 0 38 34" width="37" fill="currentColor"><path d="M8 2h9l-7 30H1zM20 2l17 15-24 15 2-9 10-6-7-6z"/></svg>playpulse</a>
-<nav><a href="#catalog" id="catalog"><i data-lucide="layout-grid"></i>Каталог</a>
-<a href="#saved" id="saved"><i data-lucide="bookmark"></i>Избранное</a>
-<a href="#monitor" id="monitor"><i data-lucide="activity"></i>Мониторинг<span id="ping"></span></a></nav>
-<label class="find"><i data-lucide="search"></i><input aria-label="Поиск по названию" type="search" placeholder="Найти игру" autocomplete="off"><kbd>/</kbd></label>
-</div></header>
-<main class="wrap"><div id="page"><div class="empty">Загружаем каталог…</div></div></main>
-<footer class="wrap"><span>Данные и обложки · <a href="https://www.metacritic.com/game/" target="_blank" rel="noopener">Metacritic</a></span>
-<a href="https://github.com/alexanderilinskii/playpulse" target="_blank" rel="noopener">GitHub</a></footer>
-<div id="notice" role="status" hidden></div>
-</body></html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0d11" />
+    <title>Playpulse · Каталог игр</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c1f96a'/%3E%3Cpath d='m8 6 16 10-16 10z'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://www.metacritic.com" />
+    <link rel="stylesheet" href="/main.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#catalog" aria-label="Playpulse, на главную"
+          ><svg viewBox="0 0 38 34" width="37" fill="currentColor">
+            <path d="M8 2h9l-7 30H1zM20 2l17 15-24 15 2-9 10-6-7-6z" /></svg
+          >playpulse</a
+        >
+        <nav>
+          <a href="#catalog" id="catalog"><i data-lucide="layout-grid"></i>Каталог</a>
+          <a href="#saved" id="saved"><i data-lucide="bookmark"></i>Избранное</a>
+          <a href="#monitor" id="monitor"
+            ><i data-lucide="activity"></i>Мониторинг<span id="ping"></span
+          ></a>
+        </nav>
+        <label class="find"
+          ><i data-lucide="search"></i
+          ><input
+            aria-label="Поиск по названию"
+            type="search"
+            placeholder="Найти игру"
+            autocomplete="off"
+          /><kbd>/</kbd></label
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="page"><div class="empty">Загружаем каталог…</div></div>
+    </main>
+    <footer class="wrap">
+      <span
+        >Данные и обложки ·
+        <a href="https://www.metacritic.com/game/" target="_blank" rel="noopener">Metacritic</a></span
+      >
+      <a href="https://github.com/alexanderilinskii/playpulse" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>
