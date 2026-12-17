@@ -1,3 +1,4 @@
+import surveys from '../sample/surveys.json' with { type: 'json' }
 import { start, status, records, claim, complete, putVideo, videoBacklog, initSample } from './store.js'
 import { similar } from './insights.js'
 import { slugOK } from './metacritic.js'
@@ -12,11 +13,36 @@ export async function api(req, env, ctx, sample) {
   const { pathname: path, origin } = new URL(req.url)
   if (req.method === 'GET') {
     if (path === '/api/status') return json(await status(db))
+    if (path === '/api/research') {
+      await initSample(db, sample)
+      const games = await records(db)
+      return json(
+        games.map(({ slug, users, critics, history, updated, survey, video }) => {
+          const snapshot = survey ? null : surveys[slug]
+          const source = survey || snapshot?.survey || null
+          const at = survey ? updated : snapshot?.at
+          return {
+            slug,
+            users,
+            critics,
+            video: video?.text ? video : null,
+            survey: source,
+            snapshot: !!snapshot,
+            at,
+            history: history?.length
+              ? history
+              : source
+                ? [{ day: new Date(at).toISOString().slice(0, 10), ...source.mood }]
+                : [],
+          }
+        }),
+      )
+    }
     if (path === '/api/games') {
       await initSample(db, sample)
       const games = await records(db)
       return json(
-        games.map(({ description, critics, users, series, video, ...g }) => ({
+        games.map(({ description, critics, users, series, video, history, survey, ...g }) => ({
           ...g,
           hasVideo: !!video?.text,
           reviewCount: critics.count + users.count,

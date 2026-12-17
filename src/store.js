@@ -1,3 +1,4 @@
+import snapshots from '../sample/surveys.json' with { type: 'json' }
 const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10)
 const json = JSON.stringify
 const sql = (db, q, ...params) => (params.length ? db.prepare(q).bind(...params) : db.prepare(q))
@@ -132,6 +133,20 @@ export async function complete(db, { id, key }, { queue, game, error }, now = Da
     if (!error) {
       if (!slug || game.slug !== slug) throw Error('Ответ не совпадает с очередью')
       const old = await getGame(db, slug)
+      if (game.survey) {
+        // Keep one real observation per UTC day. Missing ratings are never zeros.
+        const history = new Map((old?.history || []).map((h) => [h.day, h]))
+        const first = snapshots[slug]
+        if (!old?.survey && first?.survey && first.at <= now)
+          history.set(dayOf(first.at), { day: dayOf(first.at), ...first.survey.mood })
+        if (old?.survey && old.updated)
+          history.set(dayOf(old.updated), { day: dayOf(old.updated), ...old.survey.mood })
+        history.set(r.day, { day: r.day, ...game.survey.mood })
+        game = {
+          ...game,
+          history: [...history.values()].sort((a, b) => a.day.localeCompare(b.day)).slice(-30),
+        }
+      }
       if (old) {
         if (!game.video || (old.video?.text && !game.video.text)) game.video = old.video
         for (const p of game.platforms.filter((p) => !p.checked)) {

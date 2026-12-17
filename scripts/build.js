@@ -1,5 +1,5 @@
 import { build } from 'esbuild'
-import { mkdir, cp } from 'node:fs/promises'
+import { mkdir, cp, readFile } from 'node:fs/promises'
 const client = await build({
   entryPoints: ['web/app.js'],
   bundle: true,
@@ -17,6 +17,11 @@ await build({
     {
       name: 'client',
       setup(b) {
+        b.onResolve({ filter: /models[.]js[?]raw$/ }, () => ({ path: 'models', namespace: 'raw' }))
+        b.onLoad({ filter: /.*/, namespace: 'raw' }, async () => ({
+          contents: await readFile('web/models.js', 'utf8'),
+          loader: 'text',
+        }))
         b.onResolve({ filter: /^playpulse:client$/ }, () => ({ path: 'app', namespace: 'web' }))
         b.onLoad({ filter: /.*/, namespace: 'web' }, () => ({
           contents: client.outputFiles[0].text,

@@ -1,3 +1,5 @@
+import { lab, isLab } from './lab.js'
+import { bindWhisper, whisperPanel, cancelModel } from './local.js'
 import {
   createIcons,
   Search,
@@ -29,6 +31,7 @@ import {
   Video,
   Sparkles,
   Eye,
+  ChartNoAxesCombined,
   ArrowDownWideNarrow,
 } from 'lucide'
 import { select, short, platform } from './catalog.js'
@@ -62,6 +65,7 @@ const icons = {
   Video,
   Sparkles,
   Eye,
+  ChartNoAxesCombined,
   ArrowDownWideNarrow,
 }
 const icon = (name) => '<i data-lucide="' + name + '"></i>'
@@ -279,7 +283,18 @@ function catalogue() {
   )
   const featured = !fav && !input.value && !filter && !onlyVideo
   page.innerHTML =
-    (featured ? hero() : '') +
+    (featured
+      ? hero() +
+        '<div class="quick"><a href="#qa/stage-tour/crash/PlayStation%205">' +
+        icon('chart-no-axes-combined') +
+        'Из отзывов в задачу QA</a><a href="#ask">' +
+        icon('sparkles') +
+        'Ask Playpulse</a><a href="#compare">' +
+        icon('layers') +
+        'Сравнить игры</a><a href="#tour">' +
+        icon('play') +
+        'Обзор · 65 с</a></div>'
+      : '') +
     '<section class="catalogue"><div class="toolbar"><h2>' +
     (fav ? 'Избранное' : input.value ? 'Результаты поиска' : 'Каталог игр') +
     '<span class="count">' +
@@ -435,7 +450,7 @@ function video(v) {
           .map((s) => ext(url + '&t=' + s + 's', stamp(s), 'timecode'))
           .join('') +
         '<small>' +
-        (v.auto ? 'Автосубтитры' : 'Субтитры') +
+        (v.asr === 'Whisper' ? 'Whisper' : v.auto ? 'Автосубтитры' : 'Субтитры') +
         ' · ' +
         html(v.lang) +
         '</small></div>'
@@ -479,6 +494,11 @@ async function detail(slug) {
             'secondary',
           )) +
     ext(source, 'Metacritic', 'secondary') +
+    '<a class="secondary" href="#qa/' +
+    g.slug +
+    '">Задачи QA</a><a class="secondary" href="#compare/' +
+    g.slug +
+    '">Сравнить</a>' +
     bookmark(g) +
     '</div>' +
     '<p class="description">' +
@@ -515,9 +535,11 @@ async function detail(slug) {
     '</div>' +
     '<h2>Летсплей на YouTube</h2>' +
     video(g.video) +
+    whisperPanel +
     '<h2>Похожие игры</h2><div class="games grid similar">' +
     g.similar.map((x) => (byId(x.slug) ? card(byId(x.slug), x.reason) : '')).join('') +
     '</div>'
+  bindWhisper(page)
   draw()
 }
 const labels = {
@@ -647,10 +669,14 @@ async function poll() {
   }
 }
 async function render() {
+  cancelModel()
   const dest = tab()
-  document.querySelectorAll('nav a').forEach((el) => el.classList.toggle('on', el.id === dest))
+  document
+    .querySelectorAll('nav a')
+    .forEach((el) => el.classList.toggle('on', el.id === (isLab(dest) ? 'qa' : dest)))
   document.title =
     'Playpulse · ' + ({ monitor: 'Мониторинг', saved: 'Избранное' }[dest] || 'Каталог игр')
+  if (isLab(dest)) return lab(page, dest, games, request, draw)
   if (dest === 'game') {
     window.scrollTo(0, 0)
     try {
@@ -752,7 +778,7 @@ input.addEventListener('input', () => {
   else catalogue()
 })
 window.onkeydown = (e) => {
-  if (e.key === '/' && document.activeElement !== input) {
+  if (e.key === '/' && !document.activeElement.matches('input,textarea,select')) {
     e.preventDefault()
     input.focus()
   }

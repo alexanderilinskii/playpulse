@@ -1,4 +1,4 @@
-import { modelJSON, extract } from './insights.js'
+import { extract } from './insights.js'
 
 export async function videoSummary(source, env, reference) {
   const { segments, reason, ...info } = source
@@ -25,35 +25,19 @@ export async function videoSummary(source, env, reference) {
   const speech = segments.filter(
     (s) => /\b(i |we |my |i'm |me |я |мне )/i.test(s.text) || /мне |я думаю/i.test(s.text),
   )
-  const items = speech.filter((_, i) => i % Math.ceil(speech.length / 32) === 0)
-  if (items.length > 1 && env.LLM_URL) {
-    try {
-      const summary = await modelJSON(
-        env,
-        'Это фрагменты летсплея. Изложи по-русски одно наблюдение автора об игровой механике до 180 знаков. Верни JSON {"text":"вывод","sec":число}. Бери точное sec подтверждающей реплики. Не приписывай автору слова персонажей. Если данных мало, верни {}.',
-        items.map((s) => ({ sec: s.sec, text: s.text.slice(0, 400) })),
-      )
-      if (checked(summary) && items.some((s) => s.sec === summary.sec)) return pack(summary, 'llm')
-    } catch {
-      /* Use only the phrases that have a matching timestamp. */
-    }
-  }
   for (const { text, sec } of speech) {
     const clause = text
       .split(/[.!?]/)
-      .find((s) => /\bi (love|like|hate|enjoy|really like)|мне нравится/i.test(s))
+      .find((s) =>
+        /\bi (love|like|hate|enjoy|really like|really love|did not enjoy)|мне (не )?нравится/i.test(s),
+      )
     if (!clause) continue
     const { pro, con } = extract([{ text: clause }])
     const line = pro?.[0] || con?.[0]
     if (line)
       return pack(
         {
-          text:
-            'В этом фрагменте ' +
-            line
-              .replace('Хвалят', 'автор хвалит')
-              .replace('Критикуют', 'автор критикует')
-              .replace('Встречаются', 'встречаются'),
+          text: line.replace('Хвалят', 'Автор хвалит').replace('Критикуют', 'Автор критикует'),
           sec,
         },
         'local',

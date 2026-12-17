@@ -1,3 +1,4 @@
+import models from '../web/models.js?raw'
 import { api } from '../src/api.js'
 import sample from '../sample/catalog.json'
 import html from '../web/index.html'
@@ -11,6 +12,7 @@ export default {
       if (path.startsWith('/api/')) return await api(req, env, ctx, sample)
       const resource = {
         '/': [html, 'text/html'],
+        '/models.js': [models, 'application/javascript'],
         '/app.js': [script, 'application/javascript'],
         '/main.css': [css, 'text/css'],
       }[path]
@@ -19,7 +21,9 @@ export default {
         headers: {
           'Content-Type': resource[1] + '; charset=UTF-8',
           'Content-Security-Policy':
-            "default-src 'self'; img-src 'self' data: https://www.metacritic.com https://assets-jpcust.jwpsrv.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'",
+            path === '/models.js'
+              ? "default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co blob: data:"
+              : "media-src 'self' https://raw.githubusercontent.com; default-src 'self'; img-src 'self' data: https://www.metacritic.com https://assets-jpcust.jwpsrv.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'",
           'X-Content-Type-Options': 'nosniff',
           'Referrer-Policy': 'no-referrer',
           'Cache-Control': 'no-cache',

@@ -86,6 +86,23 @@ def deadline(*_):
     raise TimeoutError()
 
 
+def with_audio(data, folder):
+    video_id = data.get("id", "")
+    if data.get("segments") or not re.fullmatch(r"[\w-]{11}", video_id, re.ASCII):
+        return data
+    for ext in (".wav", ".mp3", ".m4a", ".mp4"):
+        source = folder / (video_id + ext)
+        if not source.is_file():
+            continue
+        try:
+            from transcribe import transcribe
+            return {**data, **transcribe(source)}
+        except Exception as exc:
+            print("Local Whisper unavailable", type(exc).__name__, file=sys.stderr)
+            return data
+    return data
+
+
 def main():
     output = Path("data/video")
     output.mkdir(parents=True,exist_ok=True)
@@ -103,6 +120,8 @@ def main():
         finally:
             if hasattr(signal,"alarm"):
                 signal.alarm(0)
+        # Optional local media with permission, matched only by the selected ID.
+        data = with_audio(data, Path("data/audio"))
         (output/(slug+".json")).write_text(json.dumps(data,ensure_ascii=False))
         print(slug,data["state"],data.get('id',''),len(data.get('segments',[])),
               data.get("reason",""),flush=True)

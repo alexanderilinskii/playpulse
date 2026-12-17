@@ -1,0 +1,981 @@
+{
+  "professor-layton-and-the-new-world-of-steam": {
+    "at": 1797497738636,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "Nintendo Switch 2",
+          "total": 7
+        },
+        {
+          "role": "users",
+          "platform": "Nintendo Switch 2",
+          "total": 3
+        },
+        {
+          "role": "users",
+          "platform": "Nintendo Switch",
+          "total": 5
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "total": 1
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 5
+        }
+      ],
+      "groups": [],
+      "mood": {
+        "total": 14,
+        "negative": 3,
+        "positive": 11
+      }
+    }
+  },
+  "stage-tour": {
+    "at": 1797497753044,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PlayStation 5",
+          "total": 9
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "total": 13
+        },
+        {
+          "role": "users",
+          "platform": "Xbox Series X",
+          "total": 5
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 5
+        },
+        {
+          "role": "users",
+          "platform": "Nintendo Switch 2",
+          "total": 5
+        }
+      ],
+      "groups": [
+        {
+          "role": "critics",
+          "platform": "PlayStation 5",
+          "topic": "bugs",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "to a litany of bugs, a tracklist that’s a little",
+              "score": 60
+            }
+          ]
+        },
+        {
+          "role": "critics",
+          "platform": "PlayStation 5",
+          "topic": "crash",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "there are a number of crashes and bugs to fix",
+              "score": 60
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "topic": "performance",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "I did experience a few frame drops",
+              "score": 9
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "topic": "bugs",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "There are a few bugs and the setlist is bit",
+              "score": 8
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "topic": "controls",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "Dropped inputs, bad/finicky calibration that took damn near an hour",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "topic": "crash",
+          "hits": 2,
+          "examples": [
+            {
+              "quote": "addition, on PS5, it crashes to dashboard with *alarming* frequency",
+              "score": 3
+            },
+            {
+              "quote": "Game has crashed no less than 10 times in a",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "Xbox Series X",
+          "topic": "bugs",
+          "hits": 2,
+          "examples": [
+            {
+              "quote": "is a broken and buggy **** game cannot be calibrated",
+              "score": 3
+            },
+            {
+              "quote": "Lacking features and a buggy mess",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "Xbox Series X",
+          "topic": "performance",
+          "hits": 2,
+          "examples": [
+            {
+              "quote": "There game also stutters and lags occasionally on all ****",
+              "score": 3
+            },
+            {
+              "quote": "the gameplay suffers from frequent stuttering",
+              "score": 1
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "Xbox Series X",
+          "topic": "crash",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "Crashing fairly consistently and calibration just does not work",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "topic": "crash",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "ugly, lots of bugs and crashes, the hype dropped quickly",
+              "score": 0
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "Nintendo Switch 2",
+          "topic": "bugs",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "Launch bugs are real",
+              "score": 7
+            }
+          ]
+        }
+      ],
+      "mood": {
+        "total": 28,
+        "negative": 16,
+        "positive": 12
+      }
+    }
+  },
+  "attack-on-titan-3": {
+    "at": 1797497760779,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PlayStation 5",
+          "total": 17
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "total": 6
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 5
+        },
+        {
+          "role": "users",
+          "platform": "Nintendo Switch 2",
+          "total": 1
+        }
+      ],
+      "groups": [
+        {
+          "role": "critics",
+          "platform": "PlayStation 5",
+          "topic": "bugs",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "limited exploration, and some technical issues hold back an experience",
+              "score": 70
+            }
+          ]
+        }
+      ],
+      "mood": {
+        "total": 12,
+        "negative": 1,
+        "positive": 10
+      }
+    }
+  },
+  "winter-whiskers": {
+    "at": 1797497760781,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "total": 4
+        }
+      ],
+      "groups": [],
+      "mood": {
+        "total": 0,
+        "negative": 0,
+        "positive": 0
+      }
+    }
+  },
+  "drunken-goddess-reflux": {
+    "at": 1797497760783,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "total": 7
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 8
+        }
+      ],
+      "groups": [],
+      "mood": {
+        "total": 8,
+        "negative": 0,
+        "positive": 6
+      }
+    }
+  },
+  "raider-kid-and-the-ruby-chest": {
+    "at": 1797497765502,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "Nintendo Switch",
+          "total": 5
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 1
+        }
+      ],
+      "groups": [],
+      "mood": {
+        "total": 1,
+        "negative": 0,
+        "positive": 1
+      }
+    }
+  },
+  "guns-of-eschaton": {
+    "at": 1797497767004,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "total": 15
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 5
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "total": 1
+        }
+      ],
+      "groups": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "topic": "performance",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "genre that, despite some performance issues, stands on its own",
+              "score": 80
+            }
+          ]
+        }
+      ],
+      "mood": {
+        "total": 6,
+        "negative": 0,
+        "positive": 3
+      }
+    }
+  },
+  "mouse-work": {
+    "at": 1797497767006,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "Nintendo Switch 2",
+          "total": 6
+        },
+        {
+          "role": "users",
+          "platform": "Nintendo Switch 2",
+          "total": 3
+        }
+      ],
+      "groups": [],
+      "mood": {
+        "total": 3,
+        "negative": 0,
+        "positive": 3
+      }
+    }
+  },
+  "petit-planet": {
+    "at": 1797497769059,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "total": 13
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 12
+        }
+      ],
+      "groups": [
+        {
+          "role": "users",
+          "platform": "PC",
+          "topic": "crash",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "to stuttering bugs), shader crashes, and you get a game",
+              "score": 3
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "topic": "performance",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "end hardware due to stuttering bugs), shader crashes, and you",
+              "score": 3
+            }
+          ]
+        }
+      ],
+      "mood": {
+        "total": 12,
+        "negative": 7,
+        "positive": 5
+      }
+    }
+  },
+  "edge-of-memories": {
+    "at": 1797497770948,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "total": 7
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 1
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "total": 1
+        }
+      ],
+      "groups": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "topic": "bugs",
+          "hits": 5,
+          "examples": [
+            {
+              "quote": "clunky combat or the bugs, something could stop me from",
+              "score": 60
+            },
+            {
+              "quote": "and a variety of bugs hold the entire experience back",
+              "score": 55
+            },
+            {
+              "quote": "a swathe of bugs make it hard to love, irredeemably",
+              "score": 40
+            }
+          ]
+        },
+        {
+          "role": "critics",
+          "platform": "PC",
+          "topic": "crash",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "under better conditions with less fatal crashes and smoother combat",
+              "score": 50
+            }
+          ]
+        },
+        {
+          "role": "critics",
+          "platform": "PC",
+          "topic": "progress",
+          "hits": 2,
+          "examples": [
+            {
+              "quote": "form, even Eline and co can’t save it from itself",
+              "score": 50
+            },
+            {
+              "quote": "bugs, glitches, and problems that range from frustrating to progress-breaking",
+              "score": 30
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "topic": "bugs",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "the bugs are overwhelming",
+              "score": 2
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "topic": "progress",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "lock yourself and it's impossible to continue the game you",
+              "score": 2
+            }
+          ]
+        }
+      ],
+      "mood": {
+        "total": 2,
+        "negative": 1,
+        "positive": 1
+      }
+    }
+  },
+  "cronos-the-new-dawn-lazarus": {
+    "at": 1797497773390,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "total": 8
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 5
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "total": 1
+        }
+      ],
+      "groups": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "topic": "performance",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "While lingering PC stuttering and frustrating progression bugs cast an",
+              "score": 75
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "topic": "bugs",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "There were a few glitches",
+              "score": 9
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "topic": "performance",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "The same performance issues are still there, though",
+              "score": 9
+            }
+          ]
+        }
+      ],
+      "mood": {
+        "total": 6,
+        "negative": 0,
+        "positive": 6
+      }
+    }
+  },
+  "waltz-and-jam": {
+    "at": 1797497774734,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "total": 9
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 4
+        },
+        {
+          "role": "users",
+          "platform": "Nintendo Switch 2",
+          "total": 1
+        }
+      ],
+      "groups": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "topic": "controls",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "thin story, forgettable characters, awkward controls, and uneven difficulty hold",
+              "score": 71
+            }
+          ]
+        }
+      ],
+      "mood": {
+        "total": 5,
+        "negative": 0,
+        "positive": 5
+      }
+    }
+  },
+  "aeterna-lucis": {
+    "at": 1797497779988,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PlayStation 5",
+          "total": 11
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "total": 3
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 1
+        }
+      ],
+      "groups": [],
+      "mood": {
+        "total": 4,
+        "negative": 0,
+        "positive": 4
+      }
+    }
+  },
+  "thief-the-dark-project-remastered": {
+    "at": 1797497784694,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "total": 11
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 5
+        },
+        {
+          "role": "users",
+          "platform": "Xbox Series X",
+          "total": 1
+        }
+      ],
+      "groups": [],
+      "mood": {
+        "total": 6,
+        "negative": 1,
+        "positive": 4
+      }
+    }
+  },
+  "rayman-legends-retold": {
+    "at": 1797497788851,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PlayStation 5",
+          "total": 20
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "total": 14
+        },
+        {
+          "role": "users",
+          "platform": "Nintendo Switch 2",
+          "total": 5
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 5
+        },
+        {
+          "role": "users",
+          "platform": "Xbox Series X",
+          "total": 5
+        }
+      ],
+      "groups": [
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "topic": "bugs",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "modern Ubisoft: poor optimization, bugs, and an overall tasteless, soulless,",
+              "score": 4
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "Xbox Series X",
+          "topic": "bugs",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "Unable to play due to 'local save' bug",
+              "score": 0
+            }
+          ]
+        }
+      ],
+      "mood": {
+        "total": 29,
+        "negative": 6,
+        "positive": 21
+      }
+    }
+  },
+  "warhammer-40000-dawn-of-war-iv": {
+    "at": 1797497788856,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "total": 15
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 17
+        }
+      ],
+      "groups": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "topic": "performance",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "of attrition, and occasional performance dips do little to spoil",
+              "score": 100
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "topic": "controls",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "The pathing is terrible and input lag makes RTS installments",
+              "score": 3
+            }
+          ]
+        }
+      ],
+      "mood": {
+        "total": 17,
+        "negative": 7,
+        "positive": 8
+      }
+    }
+  },
+  "dragon-quest-monsters-the-withered-world": {
+    "at": 1797497793641,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "Nintendo Switch 2",
+          "total": 18
+        },
+        {
+          "role": "users",
+          "platform": "Nintendo Switch 2",
+          "total": 10
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "total": 1
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 1
+        }
+      ],
+      "groups": [
+        {
+          "role": "users",
+          "platform": "PC",
+          "topic": "bugs",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "100 Bucks for a buggy 30 FPS Console locked Mess",
+              "score": 9
+            }
+          ]
+        }
+      ],
+      "mood": {
+        "total": 12,
+        "negative": 3,
+        "positive": 8
+      }
+    }
+  },
+  "apple-crumble": {
+    "at": 1797497793643,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "total": 4
+        }
+      ],
+      "groups": [],
+      "mood": {
+        "total": 0,
+        "negative": 0,
+        "positive": 0
+      }
+    }
+  },
+  "crymelight": {
+    "at": 1797497795131,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PC",
+          "total": 4
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 1
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "total": 1
+        }
+      ],
+      "groups": [],
+      "mood": {
+        "total": 2,
+        "negative": 1,
+        "positive": 1
+      }
+    }
+  },
+  "hela-of-mice-and-magic": {
+    "at": 1797497797548,
+    "survey": {
+      "counts": [
+        {
+          "role": "critics",
+          "platform": "PlayStation 5",
+          "total": 15
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "total": 9
+        },
+        {
+          "role": "users",
+          "platform": "PC",
+          "total": 4
+        },
+        {
+          "role": "users",
+          "platform": "Nintendo Switch 2",
+          "total": 1
+        }
+      ],
+      "groups": [
+        {
+          "role": "critics",
+          "platform": "PlayStation 5",
+          "topic": "controls",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "a single player struggling with awkward controls and unintelligible clones",
+              "score": 60
+            }
+          ]
+        },
+        {
+          "role": "critics",
+          "platform": "PlayStation 5",
+          "topic": "bugs",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "direction, awkward solo experience and bugs build a frustrating experience",
+              "score": 63
+            }
+          ]
+        },
+        {
+          "role": "users",
+          "platform": "PlayStation 5",
+          "topic": "bugs",
+          "hits": 1,
+          "examples": [
+            {
+              "quote": "Buggy, boring, basic",
+              "score": 5
+            }
+          ]
+        }
+      ],
+      "mood": {
+        "total": 14,
+        "negative": 2,
+        "positive": 11
+      }
+    }
+  }
+}

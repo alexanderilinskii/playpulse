@@ -32,7 +32,4 @@ jobs:
           PLAYPULSE_KEY: ${{ secrets.PLAYPULSE_KEY }}
           PLAYPULSE_URL: https://playpulse-games.ruralbeech16.chatgpt.site
           VIDEO: ${{ steps.video.outcome == 'success' && 'on' || 'off' }}
-          LLM_URL: ${{ vars.LLM_URL }}
-          LLM_MODEL: ${{ vars.LLM_MODEL }}
-          LLM_KEY: ${{ secrets.LLM_KEY }}
         run: node scripts/sync.js
