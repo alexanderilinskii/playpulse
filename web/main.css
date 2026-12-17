@@ -1962,3 +1962,25 @@ progress::-webkit-progress-value {
     font-size: 14px;
   }
 }
+.more-questions summary {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 9px 8px;
+}
+.more-questions summary:hover {
+  color: var(--accent);
+}
+.more-questions[open] {
+  flex: 1 0 100%;
+}
+.more-questions .labrow {
+  gap: 8px;
+}
+.ask-wrap .prompts button {
+  white-space: normal;
+  max-width: 100%;
+  text-align: left;
+}
+.answer .ai-tools .secondary {
+  margin-top: 0;
+}

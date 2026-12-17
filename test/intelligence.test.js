@@ -1,3 +1,7 @@
+import { preferred, planDetails } from '../src/planner.js'
+import { firstQuestion, cachedPlan } from '../src/answer.js'
+import answers from '../sample/answers.json' with { type: 'json' }
+import { ticket, jira } from '../src/signals.js'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import sample from '../sample/catalog.json' with { type: 'json' }
@@ -138,4 +142,41 @@ test('normal catalog responses never ship the vector index', async (t) => {
     if (path === 'games/stage-tour') assert.equal(record.highlights.length, 2)
   }
   assert.equal((await get('index'))[stage.slug].index.length, stage.ai.index.length)
+})
+
+test('explicit test conditions cannot silently become unrelated experiments', () => {
+  const condition = 'После сворачивания и возврата в игру'
+  const id = preferred('crash', condition)
+  assert.equal(id, 2)
+  const plan = draft(stage, 'crash', 'PlayStation 5', id, condition)
+  assert.ok(plan.steps[0].includes(condition))
+  assert.match(plan.steps[1], /возврата/)
+  assert.equal(preferred('crash', 'После долгой игры и сворачивания'), null)
+})
+test('precomputed plans are only shown for the identical ordered source set', () => {
+  const { docs } = ask(games, firstQuestion)
+  const plan = cachedPlan(answers, firstQuestion, docs)
+  assert.ok(plan)
+  assert.equal(cachedPlan(answers, firstQuestion, [...docs].reverse()), null)
+  assert.equal(cachedPlan(answers, firstQuestion + '!', docs), null)
+  assert.equal(
+    cachedPlan(answers, firstQuestion, [{ ...docs[0], quote: 'changed' }, ...docs.slice(1)]),
+    null,
+  )
+  for (const [query, vector] of Object.entries(vectors)) {
+    const r = ask(games, query, { vector, index })
+    assert.ok(cachedPlan(answers, query, r.docs))
+  }
+})
+
+test('the exported Jira issue preserves source, quoted user condition and chosen steps', () => {
+  const issue = ticket(stage, 'crash', 'PlayStation 5')
+  const plan = draft(stage, 'crash', 'PlayStation 5', 2, 'Свернуть "игру", вернуться')
+  const details = planDetails(issue.details, 'crash', plan, 'Условия QA')
+  const csv = jira({ ...issue, details })
+  assert.ok(csv.includes('Свернуть ""игру"", вернуться'))
+  assert.ok(csv.includes(plan.steps[1]))
+  assert.ok(csv.includes('https://www.metacritic.com/game/stage-tour/'))
+  assert.ok(csv.includes('crashes to dashboard'))
+  assert.ok(!csv.includes('Xbox Series X'))
 })

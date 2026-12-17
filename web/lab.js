@@ -3,8 +3,9 @@ import { issues, ask, questions } from '../src/research.js'
 import { evaluate } from '../src/quality.js'
 import { short } from './catalog.js'
 import { compute, cancelModel } from './local.js'
-import { draft, qaRequest } from '../src/planner.js'
-import { compose, evidenceFor } from '../src/answer.js'
+import { draft, preferred, qaRequest, planDetails } from '../src/planner.js'
+import answers from '../sample/answers.json' with { type: 'json' }
+import { compose, evidenceFor, cachedPlan, firstQuestion } from '../src/answer.js'
 import vectors from '../sample/vectors.json' with { type: 'json' }
 const tabs = {
   qa: 'Проверка QA',
@@ -115,8 +116,8 @@ function qa(games, [slug, key, p]) {
     games[0]
   const options = g.survey?.counts || []
   const platforms = [...new Set([...g.platforms.map((x) => x.name), ...options.map((x) => x.platform)])]
-  const preferred = issues([g])[0]?.topic || 'crash'
-  const topic = Object.hasOwn(topics, key) ? key : preferred
+  const primaryTopic = issues([g])[0]?.topic || 'crash'
+  const topic = Object.hasOwn(topics, key) ? key : primaryTopic
   const platform = platforms.includes(p) ? p : ''
   const r = report(g.survey, topic, platform),
     task = ticket(g, topic, platform)
@@ -193,7 +194,7 @@ function qa(games, [slug, key, p]) {
       ? '<details class="ticket"><summary>Показать задачу для QA</summary><h3>' +
         h(task.summary) +
         '</h3><p>Воспроизведение пока не подтверждено.</p><div id="qa-draft"></div>' +
-        '<details class="agent"><summary>Уточнить сценарий с Qwen3</summary><label>Условия проверки<input id="context" maxlength="160" placeholder="Например, после сворачивания игры"></label><p class="explain">Модель выберет сценарий по цитатам и вашим условиям. Первый запуск в браузере загрузит около 630 МБ.</p><button class="secondary" id="qa-create">Подобрать сценарий</button><p id="qa-state" role="status"></p></details><p><strong>Что измерить</strong><br>' +
+        '<details class="agent"><summary>Уточнить сценарий с Qwen3</summary><label>Условия проверки<input id="context" maxlength="160" placeholder="Например, после сворачивания игры"></label><p class="explain">Явное условие сразу задаст сценарий. В остальных случаях Qwen3 оценит варианты по цитатам. Первая загрузка около 630 МБ.</p><button class="secondary" id="qa-create">Подобрать сценарий</button><p id="qa-state" role="status"></p></details><p><strong>Что измерить</strong><br>' +
         h(topics[topic][3]) +
         ' по сравнению с предыдущей сборкой.</p><div class="labrow"><button class="primary" id="csv">CSV для Jira</button><button class="secondary" id="copy-task">Скопировать</button></div><p id="copy-note" role="status"></p></details>' +
         records +
@@ -233,37 +234,51 @@ function qa(games, [slug, key, p]) {
     .forEach((b) => (b.onclick = () => go(b.dataset.topic, platform)))
   if (!task) return
   const original = task.details
-  function showPlan(id) {
-    const plan = draft(g, topic, platform, id)
+  function showPlan(id, context = '', explicit = false) {
+    const plan = draft(g, topic, platform, id, context)
+    const label = explicit ? 'План по заданному условию' : 'План проверки · Qwen3'
     if (!plan) {
       el('qa-draft').textContent = topics[topic][2]
       return
     }
     el('qa-draft').innerHTML =
-      '<div class="overline">План проверки · Qwen3</div><p>' +
+      '<div class="overline">' +
+      label +
+      '</div><p>' +
       h(plan.hypothesis) +
       '</p><ol>' +
       plan.steps.map((x) => '<li>' + h(x) + '</li>').join('') +
       '</ol>'
-    task.details = original.replace(topics[topic][2], () =>
-      ['План проверки · Qwen3', plan.hypothesis, ...plan.steps.map((x, i) => i + 1 + '. ' + x)].join(
-        '\n',
-      ),
-    )
+    task.details = planDetails(original, topic, plan, label)
   }
   showPlan(g.plans?.[topic])
+  const context = el('context')
+  context.oninput = () => {
+    el('qa-create').textContent =
+      preferred(topic, context.value) != null ? 'Применить условие' : 'Подобрать сценарий'
+  }
   el('qa-create').onclick = async (e) => {
     const state = el('qa-state')
+    const value = context.value.trim()
+    const fixed = preferred(topic, value)
+    if (fixed != null) {
+      showPlan(fixed, value, true)
+      state.textContent = 'Найден подходящий сценарий без загрузки модели. Условие включено в экспорт.'
+      return
+    }
+    context.disabled = true
     try {
       const { choice } = await compute(e.currentTarget, state, {
         task: 'qa',
-        request: qaRequest(topic, r.groups, el('context').value),
+        request: qaRequest(topic, r.groups, value),
       })
       if (!state.isConnected) return
-      showPlan(choice)
+      showPlan(choice, value)
       state.textContent = 'План обновлён. Эти же шаги войдут в CSV.'
     } catch (err) {
       state.textContent = err.message
+    } finally {
+      context.disabled = false
     }
   }
   el('csv').onclick = () => {
@@ -285,9 +300,10 @@ function qa(games, [slug, key, p]) {
   }
 }
 function askPage(games, [q], request, search = null) {
-  const query = (q || 'Что пишут о вылетах в Stage Tour?').slice(0, 240)
+  const query = (q || firstQuestion).slice(0, 240)
   const { summary, scope, docs } = ask(games, query, search)
   const cached = Object.hasOwn(vectors, query)
+  const savedPlan = cachedPlan(answers, query, docs)
   const indexed = games.reduce((n, g) => n + (g.indexed || 0), 0)
   const direct = docs.some((d) => d.ratings || d.video || (d.topic && !search))
   page().innerHTML =
@@ -300,9 +316,13 @@ function askPage(games, [q], request, search = null) {
     h(query) +
     '"><button class="primary">Спросить</button></form>' +
     '<div class="labrow prompts">' +
-    [...Object.keys(vectors), ...questions.slice(0, 3)]
+    '<button>' +
+    h(Object.keys(vectors)[0]) +
+    '</button><details class="more-questions"><summary>Ещё вопросы</summary><div class="labrow">' +
+    [...Object.keys(vectors).slice(1), ...questions]
       .map((x) => '<button>' + h(x) + '</button>')
       .join('') +
+    '</div></details>' +
     '</div>' +
     '<div class="ai-tools"><div class="labrow">' +
     (!direct && indexed
@@ -310,18 +330,24 @@ function askPage(games, [q], request, search = null) {
         (search ? 'Вернуть быстрый поиск' : 'Найти по смыслу') +
         '</button>'
       : '') +
-    (docs.length ? '<button class="secondary" id="generate">Разбор с Qwen3</button>' : '') +
+    (docs.length
+      ? '<button class="secondary" id="generate">' +
+        (savedPlan ? 'Пересчитать на устройстве' : 'Разбор с Qwen3') +
+        '</button>'
+      : '') +
     '</div><p class="explain">' +
-    (direct
-      ? 'Фильтры и счётчики сохранены. '
-      : 'В индексе ' +
-        indexed +
-        ' фрагментов. ' +
-        (cached ? 'Для этого примера вектор уже готов. ' : 'MiniLM · около 135 МБ. ')) +
+    (savedPlan
+      ? 'Для повторного расчёта на устройстве понадобится '
+      : direct
+        ? 'Фильтры и счётчики сохранены. '
+        : 'В индексе ' +
+          indexed +
+          ' фрагментов. ' +
+          (cached ? 'Для этого примера вектор уже готов. ' : 'MiniLM · около 135 МБ. ')) +
     (docs.length ? 'Qwen3 · около 630 МБ. ' : '') +
     'Модели загружаются по кнопке и работают в браузере.</p><div role="status" id="model-status"></div></div>' +
     '<section class="labbox answer"><div class="overline">' +
-    (search ? 'MiniLM + BM25 · ' : 'По данным каталога ') +
+    (search ? 'MiniLM + BM25' + (scope ? ' · ' : '') : 'По данным каталога ') +
     h(scope) +
     '</div><h2>' +
     h(summary) +
@@ -360,6 +386,7 @@ function askPage(games, [q], request, search = null) {
       .join('') +
     '</section>' +
     '<p class="explain">Быстрый ответ формируют фильтры и поиск BM25 по сводкам. Число упоминаний считается по размеченным текстам. Платформу можно указать в вопросе.</p></div>'
+  if (savedPlan) el('synthesis').after(page().querySelector('.ai-tools'))
   const send = (v) => {
     if (v.trim()) location.hash = '#ask/' + encodeURIComponent(v.trim())
   }
@@ -391,6 +418,45 @@ function askPage(games, [q], request, search = null) {
   }
   if (el('semantic')) el('semantic').onclick = (e) => semantic(e.currentTarget)
   if (cached && search === null && el('semantic')) semantic(el('semantic'))
+  function renderPlan(plan, ready) {
+    const result = compose(docs, plan)
+    const output = el('synthesis')
+    output.innerHTML =
+      '<div class="overline">Разбор Qwen3 · ' +
+      (ready ? 'рассчитан заранее' : 'на этом устройстве') +
+      '</div>' +
+      result.observations
+        .map(
+          (o) =>
+            '<p><button class="jump" data-jump="' +
+            o.id +
+            '">[' +
+            o.id +
+            ']</button> <b>' +
+            h(o.label) +
+            '</b> ' +
+            (!scope.includes(o.game) && !o.label.startsWith(o.game) ? h(o.game) + ' · ' : '') +
+            h(o.text) +
+            '</p>',
+        )
+        .join('') +
+      '<p>' +
+      h(result.caveat) +
+      '</p><strong>Следующий шаг</strong><p>' +
+      h(result.next) +
+      ' ' +
+      h(result.action) +
+      '</p>'
+    output.querySelectorAll('[data-jump]').forEach(
+      (b) =>
+        (b.onclick = () =>
+          el('evidence-' + b.dataset.jump).scrollIntoView({
+            block: 'center',
+            behavior: 'smooth',
+          })),
+    )
+  }
+  if (savedPlan) renderPlan(savedPlan, true)
   if (el('generate'))
     el('generate').onclick = async (e) => {
       try {
@@ -401,42 +467,7 @@ function askPage(games, [q], request, search = null) {
         })
         if (!status.isConnected) return
         status.textContent = ''
-        const result = compose(docs, plan)
-        const output = el('synthesis')
-        output.innerHTML =
-          '<div class="overline">Разбор Qwen3 · по источникам</div>' +
-          result.observations
-            .map(
-              (o) =>
-                '<p><button class="jump" data-jump="' +
-                o.id +
-                '">[' +
-                o.id +
-                ']</button> <b>' +
-                h(o.label) +
-                '</b> ' +
-                (o.game !== o.label ? h(o.game) + ' · ' : '') +
-                h(o.text) +
-                '</p>',
-            )
-            .join('') +
-          '<p>' +
-          h(result.caveat) +
-          '</p><strong>Следующий шаг</strong><p>' +
-          h(result.next) +
-          ' ' +
-          h(result.action) +
-          '</p>'
-        output
-          .querySelectorAll('[data-jump]')
-          .forEach(
-            (b) =>
-              (b.onclick = () =>
-                el('evidence-' + b.dataset.jump).scrollIntoView({
-                  block: 'center',
-                  behavior: 'smooth',
-                })),
-          )
+        renderPlan(plan, false)
       } catch (error) {
         status.textContent = error.message
       }

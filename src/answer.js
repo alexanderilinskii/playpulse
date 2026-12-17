@@ -104,3 +104,11 @@ export function compose(docs, plan) {
         : 'В примерах разные игры. Их аудитория и условия могут различаться.'
   return { observations, action, next: choices(main)[plan.next], caveat }
 }
+
+export const firstQuestion = 'Что пишут о вылетах в Stage Tour?'
+// Only reuse a saved decoding if both the question and every ordered input
+// (including source IDs and platforms) match byte-for-byte.
+export function cachedPlan(cache, question, docs) {
+  const saved = Object.hasOwn(cache, question) ? cache[question] : null
+  return saved && JSON.stringify(saved.records) === JSON.stringify(evidenceFor(docs)) ? saved.plan : null
+}

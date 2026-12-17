@@ -1,0 +1,103 @@
+{
+  "Что пишут о вылетах в Stage Tour?": {
+    "records": [
+      {
+        "id": 1,
+        "game": "Stage Tour",
+        "platform": "PlayStation 5",
+        "author": "critics",
+        "claim": "Вылеты · PlayStation 5",
+        "quote": "there are a number of crashes and bugs to fix",
+        "topic": "crash"
+      },
+      {
+        "id": 2,
+        "game": "Stage Tour",
+        "platform": "PlayStation 5",
+        "author": "users",
+        "claim": "Вылеты · PlayStation 5",
+        "quote": "addition, on PS5, it crashes to dashboard with *alarming* frequency",
+        "topic": "crash"
+      },
+      {
+        "id": 3,
+        "game": "Stage Tour",
+        "platform": "PlayStation 5",
+        "author": "users",
+        "claim": "Вылеты · PlayStation 5",
+        "quote": "Game has crashed no less than 10 times in a",
+        "topic": "crash"
+      },
+      {
+        "id": 4,
+        "game": "Stage Tour",
+        "platform": "Xbox Series X",
+        "author": "users",
+        "claim": "Вылеты · Xbox Series X",
+        "quote": "Crashing fairly consistently and calibration just does not work",
+        "topic": "crash"
+      }
+    ],
+    "plan": {
+      "ids": [
+        1,
+        4
+      ],
+      "next": 0
+    }
+  },
+  "Где нельзя поменять назначение клавиш?": {
+    "records": [
+      {
+        "id": 1,
+        "game": "Stage Tour",
+        "platform": "PlayStation 5",
+        "author": "users",
+        "claim": "Кнопки нельзя переназначить.",
+        "quote": "it was missing core features like button remapping."
+      }
+    ],
+    "plan": {
+      "ids": [
+        1
+      ],
+      "next": 2
+    }
+  },
+  "Слишком много загадок мешают изучать локации": {
+    "records": [
+      {
+        "id": 1,
+        "game": "Professor Layton and the New World of Steam",
+        "platform": "Nintendo Switch 2",
+        "author": "critics",
+        "claim": "Головоломки попадаются так часто, что мешают исследовать мир.",
+        "quote": "exploration is regularly hampered by the sheer quantity of puzzles"
+      }
+    ],
+    "plan": {
+      "ids": [
+        1
+      ],
+      "next": 1
+    }
+  },
+  "Когда можно открыть весь саундтрек?": {
+    "records": [
+      {
+        "id": 1,
+        "game": "Stage Tour",
+        "platform": "PlayStation 5",
+        "author": "users",
+        "claim": "Все песни доступны сразу.",
+        "quote": "having all songs unlocked is pretty sweet."
+      }
+    ],
+    "plan": {
+      "ids": [
+        1
+      ],
+      "next": 1
+    }
+  }
+}

@@ -98,7 +98,7 @@ const tests = {
     ],
   ],
 }
-export function draft(game, topic, platform, choice) {
+export function draft(game, topic, platform, choice, condition = '') {
   const r = report(game.survey, topic, platform)
   if (!r.hits || !Number.isInteger(choice) || !tests[topic]?.[choice]) return null
   const [hypothesis, experiment] = tests[topic][choice]
@@ -108,6 +108,7 @@ export function draft(game, topic, platform, choice) {
     experiment,
     'Повторить оба варианта по три раза на каждой платформе отдельно. Сопоставить с предыдущей сборкой и приложить логи.',
   ]
+  if (condition.trim()) steps[0] += ' Условие тестировщика — ' + condition.trim().slice(0, 160)
   return { hypothesis: 'Гипотеза — ' + hypothesis + '.', steps, metric: topics[topic][3] }
 }
 export function qaRequest(topic, groups, context = '') {
@@ -185,4 +186,36 @@ export async function analyzeEvidence(game, embed, choose) {
     plans[topic] = await choose(qaRequest(topic, report(game.survey, topic).groups))
   }
   return { version, signature: signature(game), vector, index, focus, plans }
+}
+
+// A concrete test condition from the tester has priority over an inferred
+// scenario. Ambiguous input goes through the regular ranking path.
+const cues = {
+  crash: [
+    /долг|длит|длинн|час[а-я]* игры|long session/i,
+    /переход|смен[аеы] сцен|загрузк|level change/i,
+    /сворачив|вернул|возврат|возобнов|resume|alt.?tab/i,
+  ],
+  progress: [/перезапуск|restart/i, /порядок|порядка|order/i, /ручн|авто.*сохран|autosave/i],
+  performance: [
+    /повторн|маршрут|загрузк.*ресурс/i,
+    /памят|долг|длит|memory/i,
+    /график|разрешени|настройк|resolution/i,
+  ],
+  controls: [
+    /расклад|переназнач|remap/i,
+    /устройств|геймпад|клавиатур|controller/i,
+    /частот|быстр|част.*нажат/i,
+  ],
+  network: [/переподключ|reconnect/i, /очеред|поиск.*матч|matchmak/i, /задержк|пинг|latency/i],
+  bugs: [/поряд|последовательн/i, /сохранен|профил|save/i, /регресси|верси|обновлен|патч/i],
+}
+export function preferred(topic, input) {
+  const candidates = cues[topic].flatMap((re, i) => (re.test(input) ? [i] : []))
+  return candidates.length === 1 ? candidates[0] : null
+}
+
+export function planDetails(original, topic, plan, label) {
+  const steps = [label, plan.hypothesis, ...plan.steps.map((step, i) => i + 1 + '. ' + step)].join('\n')
+  return original.replace(topics[topic][2], () => steps)
 }
